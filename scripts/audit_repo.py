@@ -20,8 +20,17 @@ CANONICAL_DOCS = [
     "docs/IMAGINEART_MUSIC_STUDIO.md",
 ]
 REQUIRED_TEXT = {
-    "AGENTS.md": ("first action is a Computer Use/browser automation preflight", "finished MP4 ready for user review"),
-    "docs/PRODUCTION_STANDARD.md": ("first action after receiving a campaign-video request", "finished MP4 ready for review"),
+    "AGENTS.md": (
+        "first action is a Computer Use/browser automation preflight",
+        "finished MP4 ready for user review",
+        "Number of runs: 1` means one output per selected node, not one selected node per launch",
+        "treat that as permission to upload/import that asset into Imagine.Art for this workflow",
+    ),
+    "docs/PRODUCTION_STANDARD.md": (
+        "first action after receiving a campaign-video request",
+        "finished MP4 ready for review",
+        "A local/downloaded product image, brand kit, logo, style board, source clip, or reference file provided for the campaign is authorized for upload/import into Imagine.Art for that workflow",
+    ),
     "docs/AUTOMATION_CONTRACT.md": ("finished MP4 ready for user review", "Computer Use/browser execution", "Credit safety is operational, not conversational"),
     "docs/PRE_SPEND_CONFIDENCE_GATE.md": ("internal readiness gate, not a user-approval gate",),
     "docs/CREATIVE_DIRECTION_GATE.md": ("forced-collision matrix", "Aesthetic Refusals", "Controlled Flaw"),
@@ -31,9 +40,13 @@ REQUIRED_TEXT = {
     "docs/TROUBLESHOOTING.md": ("Fresh-Install Execution Tests", "do not ask for approval solely because credits will be spent"),
     "config/automation_recovery_rules.json": ("retry the exact same prompt and same references two more times", "All references are AI generated and do not represent real people.", "director's-notes board"),
     "docs/SEEDANCE_WORKFLOW_GUIDE.md": ("Director's-Notes-Only Moderation Fallback",),
-    "AGENTS.md": ("Number of runs: 1` means one output per selected node, not one selected node per launch",),
     "docs/IDENTITY_LOCKS_AND_RUN_BUDGETS.md": ("Do not interpret the one-run rule as requiring single-node execution",),
-    "docs/PRE_SPEND_CONFIDENCE_GATE.md": ("Operators should prefer safe batching over single-node serial execution once dependencies are satisfied",),
+    "docs/PRE_SPEND_CONFIDENCE_GATE.md": (
+        "internal readiness gate, not a user-approval gate",
+        "Operators should prefer safe batching over single-node serial execution once dependencies are satisfied",
+    ),
+    "docs/INPUT_ADAPTERS.md": ("that asset is already approved for upload/import into Imagine.Art for that workflow",),
+    "docs/IMAGINEART_WORKFLOW_BLUEPRINT.md": ("Treat the user's campaign request plus the supplied asset as workflow-scoped upload permission",),
 }
 FORBIDDEN_ROUTING_PATTERNS = [
     re.compile(r"\bI['’]?ll\s+(use|build|create|make|start)\b.*\bHyperFrames\b", re.I),

@@ -77,6 +77,8 @@ Do not ask one source image to do every job. Do not proceed if the product truth
 
 If the user supplies a brand kit, brand board, or style guide, it is a production source, not just prompt inspiration. Add it as an uploaded/imported node in `SOURCE / Inputs`, mark it with `metadata.assetRole: "brand-kit"`, and wire it into the derived lock nodes that need it.
 
+If the user supplies, names, attaches, or points to a local/downloaded product image, brand kit, logo, style board, source clip, or reference file for the campaign, upload/import it into Imagine.Art without a separate confirmation step. Treat the user's campaign request plus the supplied asset as workflow-scoped upload permission. Ask only when the file is inaccessible, asset identity is ambiguous, a specific rights/likeness issue is present, or the user explicitly restricted upload/sharing.
+
 The brand-kit source must be the real supplied bitmap image/screenshot or a bitmap explicitly derived from that exact source through imagegen/image-edit. Do not create an SVG, HTML, canvas, drawn vector, or text-derived surrogate to satisfy the source-node requirement. If the active toolchain cannot access the pasted image as a file, stop before creating workflow source assets and ask for a downloadable/local image file.
 
 When the brand kit contains the product, logo, palette, typography, or material system but separate atomic assets are missing, create those atomic locks before stillframe production:

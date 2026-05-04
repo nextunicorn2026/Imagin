@@ -152,6 +152,8 @@ If a supplied brand kit, brand board, deck screenshot, or style guide contains t
 - wire the brand kit into those derived lock nodes with explicit `@Image` role language
 - wire the derived product/logo/style locks into every dependent still and Seedance reference set
 
+When the user supplies, names, attaches, or points to a local/downloaded asset for the campaign, that asset is already approved for upload/import into Imagine.Art for that workflow. Do not ask again before uploading it. Ask only if the file cannot be accessed, multiple possible files match the description, there is a concrete rights/likeness concern, or the user explicitly limited upload/sharing.
+
 Do not replace a supplied brand kit with a text description. Do not build a product-lock prompt from memory when the kit already shows packaging, logo, colors, typography, or material language.
 
 Use the fastest available controlled asset-prep path for these atomic locks. If a local image-generation or image-editing tool is available and appropriate for source atomization, use it to create the clean product/logo/style lock files first, save them in the campaign workspace, then upload/import those files into the Imagine.Art workflow. If no local image tool is available, create the atomic product/logo/style lock nodes inside the Imagine.Art workflow before the rest of the campaign workflow. In both cases, the downstream campaign stills and motion must reference the atomic locks, not the text description alone.

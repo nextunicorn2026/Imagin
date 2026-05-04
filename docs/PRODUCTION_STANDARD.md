@@ -41,6 +41,8 @@ Do not stop at `ready for confirmation` after writing a treatment, prompt pack, 
 
 Do not ask the user to approve normal Imagine.Art credit spend for a campaign-video request. The request implies permission to spend credits within the staged run budget. Ask only for explicit approval requirements, account/subscription/credit blockers, abnormal credit estimates, ambiguous selected nodes, rights issues, missing assets, or platform actions that cannot be automated.
 
+Do not ask the user to reconfirm upload/import of campaign source assets they supplied, named, attached, or pointed to. A local/downloaded product image, brand kit, logo, style board, source clip, or reference file provided for the campaign is authorized for upload/import into Imagine.Art for that workflow. Stop only when the file is inaccessible, the intended asset is ambiguous, rights/likeness risk is specific, or the user explicitly restricted upload/sharing.
+
 Do not use generic language like "browser execution is unavailable here" unless you first checked whether Computer Use, browser automation, desktop control, or the in-app browser can operate Imagine.Art. If execution cannot be attempted, report `blocked`; do not present the package as the campaign deliverable.
 
 ## Tool Routing Guard
