@@ -230,18 +230,47 @@ Imagine.Art workflow canvases can show stale node states. A node that looks unch
 2. Check Active Runs and the node cards. If any matching node is queued/running/in-progress, do not click.
 3. Scan the visible workflow for duplicate production locks/sources. If duplicate lock/source roles are present, stop launches until the duplicate is deleted, moved to a diagnostic workflow, or documented as the single rejected original for a failed retry.
 4. Verify the selected-node count matches the intended batch. Node focus is not node selection: a clicked node card, focused accessibility element, or expanded properties row does not prove only that node will run. Browser refresh/reopen can preserve stale multi-selection.
-5. Prove the selected node set with at least two signals before launch: visual selected-node outline/count, properties selected-node list, copied workflow JSON `selected: true` flags, or visible credit estimate. The visible credit estimate must match the intended selected-node count and run count. If it suggests extra selected nodes or extra runs, stop immediately and deselect/reselect; do not launch to test. If the count is correct but the per-node price changed, record the new quote and continue unless it is material under the credit-estimate policy.
-6. Remember that `Number of runs: 1` only limits variants per selected node. It does not prevent spending across multiple selected nodes.
-7. Use the smallest safe launch transaction. Lock nodes, product locks, Music Studio, retries, and ambiguous selections are one-node launches. Safe parallel batches are allowed only when every node in the selected set is independent, same-stage, already verified, and documented with a `batch_id`.
-8. If selection cannot be proven, return `blocked: selection ambiguous` instead of spending credits.
-9. Perform exactly one physical click or DOM click on `Run Selected`. Do not double-click, do not press Enter/Space as a fallback, and do not click again because the button still looks enabled.
-10. Immediately mark the ledger status `clicked_once` and stop sending input to the Run button. Move focus/cursor away from the button if using Computer Use. This creates a launch mutex: the selected node set is locked until the job is proven finished, failed, or blocked.
-11. After `clicked_once`, the only allowed actions for that launch are wait, check Active Runs, refresh/reopen, inspect the node card, record status, download/export, or return a blocker. Do not retry the same selected set because the UI did not visibly register the click.
-12. If acknowledgement is delayed, wait through the normal acknowledgement window, then refresh/reopen and inspect Active Runs. Never use a second `Run Selected` click as a status probe.
-13. A relaunch is allowed only after a refreshed UI clearly shows a failed/error state, Active Runs has no matching in-flight job, the ledger records the prior launch as `failed_confirmed`, and the next attempt is an isolated one-node launch with a new `launch_id`. The isolated retry must not leave two active production nodes for the same role; remove or archive the failed original after documenting it.
-14. If Active Runs shows more jobs than the intended selected count, stop launches for the session, mark `duplicate_run_operator_error`, switch the remainder of the workflow to one-node isolated launches only, and continue only after selecting one approved output per role.
+5. Inspect the right-side Properties sidebar before every launch. The collapsed rows visible under `Properties` are the selected run set. The sidebar must list exactly the intended node names/ids and no extras before any `Run Selected` click. If the sidebar shows additional rows such as other Image/Video/Audio nodes, fix the selection before launch; do not rely on the one expanded node settings panel.
+6. Prove the selected node set with at least two signals before launch: right-side Properties sidebar selected-node list, visual selected-node outline/count, copied workflow JSON `selected: true` flags, or visible credit estimate. The Properties sidebar list is mandatory whenever it is visible. The visible credit estimate must match the intended selected-node count and run count. If it suggests extra selected nodes or extra runs, stop immediately and deselect/reselect; do not launch to test. If the count is correct but the per-node price changed, record the new quote and continue unless it is material under the credit-estimate policy.
+7. Remember that `Number of runs: 1` only limits variants per selected node. It does not prevent spending across multiple selected nodes.
+8. Use the smallest safe launch transaction. Lock nodes, product locks, Music Studio, retries, and ambiguous selections are one-node launches. Safe parallel batches are allowed only when every node in the selected set is independent, same-stage, already verified, and documented with a `batch_id`.
+9. If selection cannot be proven after the repair routine below, return `blocked: selection ambiguous` instead of spending credits.
+10. Perform exactly one physical click or DOM click on `Run Selected`. Do not double-click, do not press Enter/Space as a fallback, and do not click again because the button still looks enabled.
+11. Immediately mark the ledger status `clicked_once` and stop sending input to the Run button. Move focus/cursor away from the button if using Computer Use. This creates a launch mutex: the selected node set is locked until the job is proven finished, failed, or blocked.
+12. After `clicked_once`, the only allowed actions for that launch are wait, check Active Runs, refresh/reopen, inspect the node card, record status, download/export, or return a blocker. Do not retry the same selected set because the UI did not visibly register the click.
+13. If acknowledgement is delayed, wait through the normal acknowledgement window, then refresh/reopen and inspect Active Runs. Never use a second `Run Selected` click as a status probe.
+14. A relaunch is allowed only after a refreshed UI clearly shows a failed/error state, Active Runs has no matching in-flight job, the ledger records the prior launch as `failed_confirmed`, and the next attempt is an isolated one-node launch with a new `launch_id`. The isolated retry must not leave two active production nodes for the same role; remove or archive the failed original after documenting it.
+15. If Active Runs shows more jobs than the intended selected count, stop launches for the session, mark `duplicate_run_operator_error`, switch the remainder of the workflow to one-node isolated launches only, and continue only after selecting one approved output per role.
 
 When Computer Use is the control path, use a single explicit click action over repeated key presses or repeated "press Run Selected" attempts. If the tool accidentally sends multiple clicks/presses, stop using that interaction pattern for launches and switch to single-node launches with the launch mutex. Mark the workflow blocked if the UI cannot be operated without duplicate spending.
+
+### Selection Repair Routine
+
+If the right-side Properties sidebar lists extra selected nodes, repair the selection instead of immediately blocking:
+
+1. Do not click `Run Selected`.
+2. Deselect the current selection using the safest available UI action: click empty canvas, use the deselect control if visible, press Escape once, or reopen/refresh the workflow if stale selection persists.
+3. Select only the intended node or documented batch from the canvas or sidebar.
+4. Re-open or inspect the Properties sidebar and compare every collapsed row against the intended launch list.
+5. Repeat the repair once if stale multi-selection remains.
+6. Proceed only when the sidebar lists exactly the intended node set and one additional selection signal agrees.
+7. Return `blocked: selection ambiguous` only if the UI cannot be made to show the exact intended selected set after repair attempts.
+
+### Multiple Run Button Hazard
+
+Imagine.Art can expose more than one visible `Run Selected` control for the same canvas, such as a floating canvas toolbar button and a Properties-panel button. Treat all of them as the same non-idempotent launch surface. Do not click one button, decide it did not work, and then click a different `Run Selected` button as a fallback.
+
+If a click on any `Run Selected` surface does not produce an obvious acknowledgement:
+
+1. Keep the ledger entry in `clicked_once` status.
+2. Do not click any other `Run Selected` button, do not press Enter/Space, and do not use a toolbar button as a status probe.
+3. Move focus away from all run controls.
+4. Wait, then refresh/reopen the workflow and inspect Active Runs and the target node.
+5. If there is still no matching in-flight, done, or failed state, return `blocked: launch acknowledgement unknown` instead of trying another launch surface.
+
+A visible `Generation will cost 0 credit` toast is not proof that only the intended node will run. It may be a stale, incomplete, or ambiguous acknowledgement. If the selected-node count is not explicitly confirmed in the visible acknowledgement, treat the launch state as unknown and follow the mutex protocol.
+
+After any accidental broad launch, do not continue normal generation in the same session. Stop launches, document `duplicate_run_operator_error`, mark every unplanned output as quarantined, reject any motion created before motion-launch gates, and write an incident note before proposing recovery. The campaign is blocked for delivery until the user explicitly asks to recover or continue after the incident review.
 
 ### Safe Batch Transactions
 
