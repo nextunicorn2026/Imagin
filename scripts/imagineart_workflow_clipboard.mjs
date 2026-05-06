@@ -147,6 +147,46 @@ const BUILTIN_TEMPLATES = {
       },
     ],
   },
+  audio: {
+    namePrefix: "Audio",
+    url: { endpoint: "/audio/speech/upload", version: "v1" },
+    behavior: "dynamic",
+    metadataDefaults: {
+      addedFrom: "paste",
+      audioRole: "voiceover",
+      requiresLiveVerification: true,
+    },
+    defaultMeasured: { width: 572, height: 430 },
+    inputSchemas: [
+      {
+        key: "prompt",
+        type: "text",
+        order: 0,
+        label: "Text",
+        required: true,
+        description: "Text to convert to speech",
+      },
+    ],
+    outputSchemas: [
+      {
+        key: "audio",
+        type: "audio",
+        order: 0,
+        label: "Audio",
+        required: false,
+        visible: true,
+      },
+    ],
+    defaultSettings: {
+      modelId: 1001,
+      voice: "Roger",
+      stability: 0.5,
+      similarityBoost: 0.75,
+      speed: 1,
+      timestamps: false,
+      textLength: 0,
+    },
+  },
   import: {
     namePrefix: "Import",
     url: { endpoint: "/assets/upload", version: "v1" },
@@ -275,6 +315,20 @@ const LIVE_MODEL_REGISTRY = {
       aliases: ["kling 3", "kling 3.0"],
     },
   },
+  audio: {
+    elevenlabs_v3: {
+      label: "ElevenLabs TTS",
+      modelId: 1001,
+      aliases: ["elevenlabs", "elevenlabs tts", "elevenlabs v3", "eleven labs", "eleven labs tts", "eleven labs v3"],
+      defaultSettings: {
+        voice: "Roger",
+        stability: 0.5,
+        similarityBoost: 0.75,
+        speed: 1,
+        timestamps: false,
+      },
+    },
+  },
 };
 
 const STALE_OR_WRONG_MODEL_IDS = {
@@ -351,10 +405,12 @@ function applyLiveModelSettings(nodeSpec, settings) {
       );
     }
 
+    if (nodeSpec.type !== "audio") {
+      delete settings.modelName;
+      delete settings.modelLabel;
+    }
     delete settings.modelKey;
     delete settings.model;
-    delete settings.modelName;
-    delete settings.modelLabel;
     return;
   }
 
@@ -1891,6 +1947,9 @@ function materializeCanonicalWorkflow(source, options) {
     const settings = { ...(template.defaultSettings ?? {}), ...(nodeSpec.settings ?? {}) };
     normalizeVideoSettings(nodeSpec, settings);
     applyLiveModelSettings(nodeSpec, settings);
+    if (nodeSpec.type === "audio" && typeof settings.prompt === "string") {
+      settings.textLength = settings.prompt.length;
+    }
     const importOutputType = nodeSpec.type === "import" ? inferImportOutputType(nodeSpec) : null;
 
     if (importOutputType) {

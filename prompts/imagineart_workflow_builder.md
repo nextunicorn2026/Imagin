@@ -27,6 +27,7 @@ The spec must:
 - if a brand kit contains the only product shot, logo, palette, typography, or material truth, generate the missing atomic lock assets from that kit before campaign shot stills
 - include top-level `identityLocks` and lock-source metadata when recurring identities exist
 - include all planned shot branches before generation
+- include an ElevenLabs voiceover branch only when `prompts/voiceover_prompt_builder.md` returns `voiceover: required` or the user supplied voice audio
 - avoid overlapping node positions
 - use the reference-image set contract as the default for Seedance campaign motion, with separate scene/actor/product-or-garment/director-note references when those roles exist
 - use the validated start-frame contract with `inputMode: "start-frame"` only for simple one-anchor clips where no actor/product/scene/director-note reference set is needed
@@ -190,6 +191,25 @@ For each b-roll insert:
 ### Music Node
 
 Reference the Music Studio prompt from `prompts/music_studio_prompt_builder.md`.
+
+### Voiceover Node
+
+Default to no voiceover. If narration, spoken lines, founder/host copy, demo narration, accessibility narration, or a spoken CTA is required, reference `prompts/voiceover_prompt_builder.md` and `docs/IMAGINEART_ELEVENLABS_VOICEOVER.md`.
+
+For a generated voiceover, add a `VOICEOVER / ElevenLabs TTS` node or workflow note with:
+
+- `modelKey: "elevenlabs_v3"` in canonical specs, which materializes to live `modelId: 1001`
+- live endpoint `/audio/speech/upload`
+- selected voice, defaulting to `Roger` only when no better live voice is justified
+- stability, defaulting to `0.5`
+- similarity boost, defaulting to `0.75`
+- speed, defaulting to `1`
+- timestamps, defaulting to `false`
+- final script and pronunciation notes
+- intended timeline windows and silence windows
+- QC criteria for non-robotic delivery, intelligibility, pacing, claims safety, and music ducking
+
+The paste-first helper can materialize canonical `audio` nodes for this direction, but the live UI must be verified before generation. If the pasted node does not render as a valid ElevenLabs/Text to Speech control, generate the take in Imagine.Art Audio Studio, download it, and import the local audio file into the workflow.
 
 ### Edit / Export Nodes
 

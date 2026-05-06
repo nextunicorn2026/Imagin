@@ -1,6 +1,6 @@
 # Imagine.Art Music Studio
 
-This repo requires a music plan for every campaign.
+This repo requires a music plan for every campaign. Spoken narration is separate: use `docs/IMAGINEART_ELEVENLABS_VOICEOVER.md` only when the brief or treatment actually needs voiceover.
 
 ## Public Product Notes
 
@@ -9,6 +9,8 @@ Imagine.Art Music Studio supports text-to-song/music direction, lyrics, genre/st
 ## Agent Rule
 
 Always generate a Music Studio prompt from the campaign direction.
+
+If the campaign needs spoken narration, create the ElevenLabs voiceover plan first with `prompts/voiceover_prompt_builder.md`, then write the Music Studio bed around intelligibility, silence windows, and edit hits. Music should support the read; it should not compete with it.
 
 If the user supplies a style image, product photo, or mood board, translate the visual qualities into music language:
 
@@ -39,7 +41,7 @@ If Music Studio produces a longer usable track than the edit target, keep it onl
 
 ## Default For Campaign Ads
 
-Use an instrumental bed unless the brief needs a vocal hook. Vocals can fight captions, product names, and spoken narration.
+Use an instrumental bed unless the brief needs a vocal hook. Vocals can fight captions, product names, and spoken narration. If an ElevenLabs voiceover is required, default Music Studio to instrumental and leave room for ducking under the read.
 
 ## Avoid
 

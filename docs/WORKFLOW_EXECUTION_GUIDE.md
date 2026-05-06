@@ -24,11 +24,11 @@ Avoid the paste-first trap: a large pasted graph can look complete while being u
 
 For commercials, social campaigns, TikTok/Reels ads, 30s spots, and professionally shot/produced videos, the default path is image-first, Seedance-led video production unless the selected premise is explicitly sound-first:
 
-`source inputs -> analysis/user clarification -> ImagineArt 2.0 original stillframes or GPT Image 2 reference-driven stillframes -> approved anchors -> GPT Image 2 director's-notes boards where needed -> storyboard/reference panels -> Seedance 2 motion -> Music Studio -> HyperFrames/editor finishing -> QC/export`
+`source inputs -> analysis/user clarification -> ImagineArt 2.0 original stillframes or GPT Image 2 reference-driven stillframes -> approved anchors -> GPT Image 2 director's-notes boards where needed -> storyboard/reference panels -> Seedance 2 motion -> ElevenLabs voiceover only when required -> Music Studio -> HyperFrames/editor finishing -> QC/export`
 
 Sound-first branch:
 
-`source inputs -> analysis/user clarification -> Music Studio direction + rough beat map -> shot ladder against beat map -> still anchors -> director's-notes boards where needed -> Seedance 2 motion with beat ladder notes -> Music Studio generation/import -> HyperFrames/editor finishing -> QC/export`
+`source inputs -> analysis/user clarification -> voiceover decision when spoken audio is requested -> Music Studio direction + rough beat map -> shot ladder against beat map -> still anchors -> director's-notes boards where needed -> Seedance 2 motion with beat ladder notes -> ElevenLabs voiceover only when required -> Music Studio generation/import -> HyperFrames/editor finishing -> QC/export`
 
 Use `ImagineArt 2.0` first for original stillframe generation when no reference control is required. Use `GPT Image 2` when the still must consume a style image, character/model reference, product photo, storyboard panel, continuity frame, or other reference. Use `Nano Banana 2` only when ImagineArt 2.0/GPT Image 2 are not the right fit for the specific asset role or live model availability. Use `Nano Banana Pro` only when final premium still fidelity or product-truth quality specifically justifies it. Document any exception.
 
@@ -53,6 +53,7 @@ Use sections by role, not vague version numbers:
 - `STILLS / Approved Anchors`
 - `STORYBOARD / Motion References`
 - `MOTION / Hero Shots`
+- `VOICEOVER / ElevenLabs Direction`
 - `BROLL / Inserts`
 - `MUSIC / Music Studio Direction`
 - `EDIT / Timing + Assembly`
@@ -120,9 +121,10 @@ Run campaigns in stages:
 7. `STORYBOARD`: create camera-movement reference panels for Seedance shots; use GPT Image 2 director's-notes boards for complicated camera choreography.
 8. `MOTION`: animate from approved anchors and storyboard references with Seedance 2 or the selected Imagine.Art video model.
 9. `BROLL`: generate inserts only after the main visual world is stable.
-10. `MUSIC`: generate or import the Music Studio track.
-11. `EDIT`: assemble with deterministic type, captions, transitions, effects, crop, timing, logo/product lockup, and final card.
-12. `QC`: reject, revise, or export.
+10. `VOICEOVER`: if required, generate or import the ElevenLabs voiceover and verify the downloaded audio.
+11. `MUSIC`: generate or import the Music Studio track.
+12. `EDIT`: assemble with deterministic type, captions, transitions, effects, crop, timing, voiceover/music ducking, logo/product lockup, and final card.
+13. `QC`: reject, revise, or export.
 
 Do not run stages 3-7 as one bulk launch. The stillframe and storyboard review gates are internal taste-transfer steps: inspect the generated outputs, isolate rejects, select usable anchors, and continue unless the user explicitly requested manual approval.
 

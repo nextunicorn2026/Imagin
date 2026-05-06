@@ -17,14 +17,15 @@ Turn the user's input into a comprehensive Imagine.Art Workflow package. The inp
 9. Imagine.Art Workflow Section Map
 10. Node-by-Node Workflow Plan
 11. Stillframe Prompt Set
-12. Imagine.Art Music Studio Prompt + Rough Beat Map
-13. Motion Prompt Set
-14. B-Roll Plan
-15. Edit Assembly Plan
-16. Captions / Typography / Product Closeout Plan
-17. QC Gates
-18. Revision Plan
-19. Final Delivery Package
+12. Voiceover Decision + ElevenLabs Prompt when required
+13. Imagine.Art Music Studio Prompt + Rough Beat Map
+14. Motion Prompt Set
+15. B-Roll Plan
+16. Edit Assembly Plan
+17. Captions / Typography / Product Closeout Plan
+18. QC Gates
+19. Revision Plan
+20. Final Delivery Package
 
 ## Rules
 
@@ -37,6 +38,7 @@ Turn the user's input into a comprehensive Imagine.Art Workflow package. The inp
 - If the selected premise is sound-first, create the Music Studio direction and rough beat map before the shot ladder; then write still and motion plans against the beat map.
 - Apply `docs/DIRECTORS_TREATMENT_GATE.md` before touching the workflow canvas. Every shot must have a timeline range, visual job, justification, camera plan, transition logic, music relationship, and artifact-risk note.
 - Use Music Studio for original music direction.
+- Do not add voiceover by default. Use `prompts/voiceover_prompt_builder.md` and `docs/IMAGINEART_ELEVENLABS_VOICEOVER.md` only when the brief, treatment, product explanation, accessibility need, spoken CTA, or sound-first spine requires narration.
 - Prefer stillframes/keyframes before motion when consistency matters.
 - Generate multiple variants for important hero frames and motion clips.
 - Keep rejects separated and named by reason.

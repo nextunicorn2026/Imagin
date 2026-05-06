@@ -45,7 +45,7 @@ Use stage columns:
 - `STILLS / Approved Anchors`
 - `STORYBOARD / Motion References`
 - `MOTION / Seedance 2`
-- `MUSIC / EDIT / QC / EXPORT`
+- `VOICEOVER / MUSIC / EDIT / QC / EXPORT`
 
 Use shot rows inside those columns. Leave generous horizontal and vertical gaps. If a pasted block or newly created node lands on top of another node, move it immediately.
 
@@ -191,6 +191,8 @@ Use the live labels and copied JSON IDs in `docs/IMAGINEART_LIVE_MODEL_STRINGS.m
 - `Kling 3.0` copies as `settings.modelId: 11020`
 
 For GPT Image 2, set `resolution: "2K"` and `quality: "high"`.
+
+For voiceover nodes, use the canonical `audio` node type only when spoken narration is required. Set `modelKey: "elevenlabs_v3"`, a selected voice, Stability, Similarity Boost, Speed, and Timestamps. As verified in a signed-in workflow paste test on 2026-05-05, the live node renders as `ElevenLabs TTS`, copies with `settings.modelId: 1001`, uses endpoint `/audio/speech/upload`, exposes one `Text` input handle, and outputs `Audio`. If a pasted audio node does not render as a valid ElevenLabs TTS control, create a native Audio node from the toolbar, copy it, compare the JSON schema, and update the helper before generation.
 
 Campaign motion nodes must use Seedance 2 or the specifically approved Imagine.Art campaign motion model. If a pasted or UI-created video node defaults to `Kling 3.0`, it is invalid for campaign motion unless the user explicitly requested Kling.
 

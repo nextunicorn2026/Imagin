@@ -21,6 +21,7 @@
         "shot-by-shot timeline exists",
         "every shot has a visual job and justification",
         "cut points, transitions, music hits, and final hold are planned",
+        "voiceover decision is documented and ElevenLabs is planned only when spoken narration is necessary",
         "Seedance 2 multi-shot node grouping is defined",
         "complex motion shots are flagged for GPT Image 2 director's-notes boards",
         "stillframe anchor plan exists",
@@ -78,6 +79,7 @@
       "checks": [
         "music supports edit rhythm",
         "export contains audio when music was planned",
+        "ElevenLabs voiceover is downloaded, ffprobe-verified, and intelligible when voiceover was planned",
         "every planned generated motion segment is exported locally and verified with ffprobe",
         "reviewed motion coverage is at least 80 percent unless the user requested a slideshow",
         "still/proxy coverage is no more than 10 percent unless explicitly labeled partial/proxy",

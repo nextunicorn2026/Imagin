@@ -17,6 +17,7 @@ Use this before calling any generated campaign finished.
 - product clarity
 - Imagine.Art workflow completeness
 - Music Studio fit
+- ElevenLabs voiceover fit when narration was planned
 - visual specificity
 - shot variety
 - motion design
@@ -70,6 +71,7 @@ If the best honest comparison is "this is a product loop, but the references are
 - Seedance motion launched without approved storyboard/reference panels when the move depends on camera choreography
 - no music plan
 - music exists only as a visual note when final video needs audio
+- planned voiceover is missing, locally faked with robotic TTS, mispronounced, unintelligible, or not downloaded and verified
 - unreadable or fake critical text
 - accidental logos or watermarks
 - distorted hands, faces, eyes, teeth, or limbs in hero frames
@@ -155,6 +157,7 @@ A polished Imagine.Art campaign package should include:
 - approved still anchors
 - motion branches
 - Music Studio prompt
+- ElevenLabs voiceover prompt and selected take when narration is planned
 - edit assembly timing
 - typography/end-card plan
 - QC/reject section

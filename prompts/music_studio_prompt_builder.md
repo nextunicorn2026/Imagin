@@ -11,6 +11,7 @@ Create music direction for Imagine.Art Music Studio.
 - tempo / pace
 - instrumentation
 - vocal direction: instrumental, sung hook, or full song
+- voiceover relationship: none, supplied voice, or ElevenLabs voiceover ducking plan
 - lyric direction if vocals are used
 - duration target
 - edit hit points
@@ -47,3 +48,5 @@ If the user supplies only visual inputs:
 ## Output
 
 Return one ready-to-paste Music Studio prompt plus optional lyrics if needed.
+
+If `prompts/voiceover_prompt_builder.md` marks voiceover as required, make the Music Studio output instrumental by default, reserve silence windows for the read, and include a ducking note for final assembly.

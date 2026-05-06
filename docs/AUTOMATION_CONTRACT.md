@@ -34,9 +34,10 @@ From a brief, prompt, style image, product photo, mood board, reference clip, or
 6. approved storyboard/reference panels for motion
 7. Seedance 2 or other Imagine.Art motion clips from visible approved image/start-frame/reference connections
 8. Imagine.Art Music Studio prompt and generated or supplied audio
-9. final edit assembled from reviewed motion outputs
-10. QC report and revision diagnosis
-11. clean final workflow containing only used nodes
+9. ElevenLabs voiceover only when spoken narration is required
+10. final edit assembled from reviewed motion outputs
+11. QC report and revision diagnosis
+12. clean final workflow containing only used nodes
 
 Do not return only markdown files, prompt packs, workflow maps, or `ready for generation` status for a campaign-video request. Those are supporting artifacts, not the deliverable.
 
@@ -124,6 +125,7 @@ Allowed `source_type` values for finished campaign footage:
 - `supplied_motion`: user-supplied real video or licensed/generated motion
 - `deterministic_type`: typography, captions, end cards, masks, grades, and layout generated in the edit
 - `music_studio_audio`: generated Imagine.Art Music Studio audio
+- `elevenlabs_voiceover`: generated Imagine.Art ElevenLabs Text to Speech voiceover
 - `supplied_audio`: user-supplied audio
 
 Disallowed `source_type` values for final campaign footage unless explicitly labeled `partial/proxy`:
@@ -198,10 +200,11 @@ Run stages in this order:
 4. `APPROVED`: isolate chosen anchors.
 5. `STORYBOARD`: create motion reference panels or camera-movement boards.
 6. `MOTION`: generate Seedance or other motion clips from approved references.
-7. `MUSIC`: generate the track in Imagine.Art Music Studio.
-8. `EDIT`: assemble selected clips, music, captions, crop, and product closeout.
-9. `QC`: review artifacts and revise.
-10. `CLEAN`: delete all nodes that are not part of the final used workflow.
+7. `VOICEOVER`: generate ElevenLabs voiceover only when the treatment requires spoken narration.
+8. `MUSIC`: generate the track in Imagine.Art Music Studio.
+9. `EDIT`: assemble selected clips, music, voiceover when required, captions, crop, and product closeout.
+10. `QC`: review artifacts and revise.
+11. `CLEAN`: delete all nodes that are not part of the final used workflow.
 
 Do not bulk-run stills, storyboard references, and motion together. The taste transfer happens at internal review boundaries: the agent inspects, rejects, selects, and documents outputs unless the user explicitly asked to approve each stage.
 

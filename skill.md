@@ -63,8 +63,9 @@ Default path:
 1. Imagine.Art workflow planning or execution
 2. Image-grounded still/reference generation
 3. Imagine.Art video generation such as Seedance
-4. Imagine.Art Music Studio or supplied music
-5. HyperFrames/editor only for assembly, timing, typography, captions, effects, and final render after reviewed motion exists
+4. Imagine.Art ElevenLabs voiceover only when spoken narration is necessary
+5. Imagine.Art Music Studio or supplied music
+6. HyperFrames/editor only for assembly, timing, typography, captions, effects, and final render after reviewed motion exists
 
 If Computer Use/browser execution is unavailable after an explicit check, return `blocked` or the narrow blocker status that applies; do not substitute a local video composition as final.
 
@@ -80,18 +81,19 @@ If Computer Use/browser execution is unavailable after an explicit check, return
 8. Apply `docs/AUTOMATION_CONTRACT.md`, `docs/PRODUCTION_LEARNINGS.md`, `docs/WORKFLOW_EXECUTION_GUIDE.md`, `docs/ADVERSARIAL_SWARM_PROTOCOL.md`, `docs/PRE_SPEND_CONFIDENCE_GATE.md`, `docs/DIRECTIONAL_DIVERSITY_GATE.md`, `docs/DIRECTORS_EYE_GATE.md`, and `docs/MOTION_COVERAGE_AND_EXPORT_GATE.md`.
 9. For paste-first workflows, apply `docs/PASTE_FIRST_WORKFLOWS.md` and `docs/IMAGINEART_LIVE_MODEL_STRINGS.md`; use `modelKey` values that materialize to the verified live IDs instead of stale numeric IDs.
 10. For recurring people, products, garments, or other continuity-sensitive subjects, apply `docs/IDENTITY_LOCKS_AND_RUN_BUDGETS.md`; lock references first, wire them into every dependent node, and keep production nodes to one run unless an exploration budget is explicitly documented.
-9. Import or explicitly account for every source asset before stillframe generation.
-10. Create ImagineArt 2.0 original stillframe prompts or GPT Image 2 reference-driven stillframe prompts with `prompts/imagineart_workflow_builder.md`.
-11. Generate stillframe variants before motion and select approved anchors.
-12. Build storyboard/reference panels for motion, especially when using Seedance.
-13. Create music direction with `prompts/music_studio_prompt_builder.md` and generate the track in Imagine.Art Music Studio.
-14. Create motion prompts with `prompts/ai_video_prompt_builder.md`.
-15. If using Seedance, follow `docs/SEEDANCE_WORKFLOW_GUIDE.md`.
-16. Plan b-roll and product closeout with `docs/BROLL_AND_PRODUCT_CLOSEOUT.md`.
-17. Define sections, node names, variants, approval gates, and failure notes.
-18. Score outputs with `docs/QUALITY_CONTROL.md`, including the reference-parity table and local motion/audio export audit.
-19. Diagnose revisions with `prompts/revision_diagnoser.md`.
-20. Package final delivery with `prompts/final_delivery_packager.md`.
+11. Import or explicitly account for every source asset before stillframe generation.
+12. Create ImagineArt 2.0 original stillframe prompts or GPT Image 2 reference-driven stillframe prompts with `prompts/imagineart_workflow_builder.md`.
+13. Generate stillframe variants before motion and select approved anchors.
+14. Build storyboard/reference panels for motion, especially when using Seedance.
+15. Create the voiceover decision with `prompts/voiceover_prompt_builder.md`; use Imagine.Art ElevenLabs Text to Speech only when narration is necessary.
+16. Create music direction with `prompts/music_studio_prompt_builder.md` and generate the track in Imagine.Art Music Studio.
+17. Create motion prompts with `prompts/ai_video_prompt_builder.md`.
+18. If using Seedance, follow `docs/SEEDANCE_WORKFLOW_GUIDE.md`.
+19. Plan b-roll and product closeout with `docs/BROLL_AND_PRODUCT_CLOSEOUT.md`.
+20. Define sections, node names, variants, approval gates, and failure notes.
+21. Score outputs with `docs/QUALITY_CONTROL.md`, including the reference-parity table and local motion/audio export audit.
+22. Diagnose revisions with `prompts/revision_diagnoser.md`.
+23. Package final delivery with `prompts/final_delivery_packager.md`.
 
 ## Commercial Workflow
 

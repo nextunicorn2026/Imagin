@@ -50,6 +50,12 @@
       "cleanup": "Do not mark the final package as finished."
     },
     {
+      "failure": "voiceover_pending_or_robotic",
+      "detect": "The treatment requires voiceover but no downloaded ElevenLabs file exists, ffprobe verification fails, the read is robotic/generic, or pronunciation/intelligibility fails.",
+      "action": "Regenerate through Imagine.Art ElevenLabs Text to Speech with revised delivery direction, voice, stability, pronunciation notes, or shorter script. Do not substitute local robotic TTS as final voiceover.",
+      "cleanup": "Do not mark the final package as finished; use audio pending, needs revision, or blocked with the exact voiceover failure."
+    },
+    {
       "failure": "browser_or_login_blocked",
       "detect": "Agent cannot access the logged-in Imagine.Art workflow UI.",
       "action": "Prepare the executable workflow package and list the blocker. Do not pretend execution happened.",
@@ -67,5 +73,5 @@
     "status_refresh_cycles_before_blocked": 2,
     "duplicate_run_without_confirmed_failure": 0
   },
-  "completion_statuses": ["finished", "ready for generation", "motion pending", "partial/proxy", "blocked"]
+  "completion_statuses": ["finished", "ready for generation", "motion pending", "audio pending", "partial/proxy", "blocked"]
 }

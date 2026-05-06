@@ -18,6 +18,7 @@ CANONICAL_DOCS = [
     "docs/QUALITY_CONTROL.md",
     "docs/SEEDANCE_WORKFLOW_GUIDE.md",
     "docs/IMAGINEART_MUSIC_STUDIO.md",
+    "docs/IMAGINEART_ELEVENLABS_VOICEOVER.md",
 ]
 REQUIRED_TEXT = {
     "AGENTS.md": (
@@ -47,6 +48,7 @@ REQUIRED_TEXT = {
     ),
     "docs/INPUT_ADAPTERS.md": ("that asset is already approved for upload/import into Imagine.Art for that workflow",),
     "docs/IMAGINEART_WORKFLOW_BLUEPRINT.md": ("Treat the user's campaign request plus the supplied asset as workflow-scoped upload permission",),
+    "docs/IMAGINEART_ELEVENLABS_VOICEOVER.md": ("ElevenLabs TTS", "Do not add voiceover by default"),
 }
 FORBIDDEN_ROUTING_PATTERNS = [
     re.compile(r"\bI['’]?ll\s+(use|build|create|make|start)\b.*\bHyperFrames\b", re.I),

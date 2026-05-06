@@ -225,6 +225,23 @@ If the campaign is meant to be turnkey, generate the track in Imagine.Art Music 
 
 Music Studio currently works from text/lyrics/genre direction rather than direct image-to-music. Agents should translate visual inputs into music language: tempo, instrumentation, mood, structure, vocal/no vocal, duration, and avoid list. After generation, download the track and trim it in the edit if Music Studio produces a longer usable bed than the campaign duration.
 
+## Voiceover Section
+
+Do not create voiceover nodes by default. If the treatment requires narration, spoken lines, founder/host copy, demo explanation, accessibility narration, or a spoken CTA, create a `VOICEOVER / ElevenLabs TTS` task from `docs/IMAGINEART_ELEVENLABS_VOICEOVER.md` and `prompts/voiceover_prompt_builder.md`.
+
+The workflow should record:
+
+- final script
+- voice role and delivery direction
+- selected ElevenLabs voice
+- Stability setting
+- pronunciation notes
+- intended timeline windows
+- silence windows for visual memory
+- QC criteria for non-robotic delivery and intelligibility
+
+Generate the take in Imagine.Art ElevenLabs Text to Speech when logged in, download it locally, verify it with `ffprobe`, and import or reference the selected audio in the final workflow. If the live workflow audio node is unavailable or a pasted audio node does not render correctly, use Imagine.Art Audio Studio and import the downloaded file back into the workflow.
+
 ## Edit Assembly
 
 Plan:

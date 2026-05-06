@@ -12,7 +12,7 @@ Return:
 - delivery risk
 - final recommendation
 
-Flag identity drift, distorted anatomy, broken product geometry, accidental text/logos, warped reflections, impossible object contact, flicker, unstable camera, continuity errors, missing music, still/proxy coverage, and repeated shot grammar.
+Flag identity drift, distorted anatomy, broken product geometry, accidental text/logos, warped reflections, impossible object contact, flicker, unstable camera, continuity errors, missing music, missing or robotic planned voiceover, still/proxy coverage, and repeated shot grammar.
 
 For campaign films, a timeline with mostly still anchors and one motion clip is `partial/proxy`, not `pass`.
 
@@ -34,6 +34,7 @@ Then explicitly answer:
 - Is the edit more than repeated versions of the same pose, location, lens, and action?
 - Does the contact sheet look like a director selected distinct blocking, performance, composition, and cut reasons?
 - Does the MP4 contain audio when music was planned?
+- If voiceover was planned, is the ElevenLabs take present, intelligible, non-robotic, correctly pronounced, and mixed below peak visual moments?
 - Is the product withheld, revealed, and then held with purpose?
 - Does any deterministic overlay duplicate readable generated label text?
 - Does the final memory image feel earned?

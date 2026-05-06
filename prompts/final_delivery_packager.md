@@ -11,6 +11,7 @@ Include:
 - final prompt set
 - negative prompts
 - Music Studio prompt and selected track notes
+- ElevenLabs voiceover prompt, selected take, and ffprobe verification when voiceover was planned
 - asset manifest
 - shot-source manifest proving each visual shot is reviewed motion footage or deterministic type/layout
 - motion/audio coverage audit result

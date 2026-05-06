@@ -56,6 +56,14 @@ If the campaign has a `music-studio-direction.md`, music plan, beat map, or prom
 - if Music Studio is unavailable, the package must say `music pending` or `blocked`
 - a silent MP4 can be shared only as an internal timing proxy, not as a complete review cut
 
+If the campaign has planned narration, a `script.md`, an ElevenLabs voiceover prompt, or a workflow node/note marked `VOICEOVER`:
+
+- the selected voiceover source must be downloaded locally and verified with `ffprobe`
+- QA must document model, voice, stability, duration, pronunciation notes, selected take, and timeline placement
+- the final review MP4 must contain that voiceover unless the status is `audio pending`, `needs revision`, or `blocked`
+- the music bed must not mask the read; duck, trim, or regenerate music when intelligibility fails
+- if ElevenLabs generation or download is unavailable, do not substitute local robotic TTS as final campaign voiceover
+
 ## Completion Language
 
 If the final deliverable deviates from the director's treatment because of missing generated clips, missing audio, failed export, or model/UI failure, do not call it ready. Return `blocked`, `motion pending`, or `partial/proxy`, with the blocker first.

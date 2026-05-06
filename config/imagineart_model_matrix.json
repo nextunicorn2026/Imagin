@@ -135,6 +135,41 @@
         "specify genre, mood, tempo, instrumentation, duration, and avoid list",
         "map major edit hits to the intended campaign shot ladder"
       ]
+    },
+    "elevenlabs_voiceover": {
+      "display_name": "ElevenLabs TTS",
+      "live_model_id_verified_2026_05_05": 1001,
+      "primary_use": [
+        "spoken narration when the treatment requires voiceover",
+        "short product demo narration",
+        "spoken CTA or mnemonic tag",
+        "accessibility narration when requested"
+      ],
+      "automation_default_ratio": null,
+      "safe_retry_ratios": [],
+      "observed_workflow_controls_verified_2026_05_05": {
+        "mode": "Text to Speech",
+        "voice": "Roger",
+        "stability": 0.5,
+        "similarityBoost": 0.75,
+        "speed": 1,
+        "timestamps": false,
+        "endpoint": "/audio/speech/upload"
+      },
+      "known_risks": [
+        "do not add voiceover by default",
+        "login is required before generation and download can be verified",
+        "robotic or generic announcer reads weaken cinematic campaigns",
+        "music beds can mask speech unless ducked or rewritten around silence windows",
+        "brand and product names need pronunciation notes"
+      ],
+      "preflight": [
+        "confirm the treatment requires spoken narration",
+        "confirm visible model label says ElevenLabs TTS or the approved live replacement",
+        "confirm Text to Speech mode, selected voice, Stability, Similarity Boost, Speed, Timestamps, and final script before generation",
+        "download the selected take and verify with ffprobe",
+        "document model, voice, stability, similarity boost, speed, pronunciation notes, duration, and selected take in QA"
+      ]
     }
   },
   "global_rules": [
@@ -145,6 +180,7 @@
     "do not launch motion from unapproved stills",
     "delete failed and unused nodes from the final workflow",
     "document failed runs locally before cleanup",
-    "never call a proxy edit finished when required Imagine.Art motion is missing"
+    "never call a proxy edit finished when required Imagine.Art motion is missing",
+    "use ElevenLabs voiceover only when spoken narration is required, and do not substitute local robotic TTS as final campaign voiceover"
   ]
 }

@@ -31,6 +31,7 @@ Use Computer Use/browser automation to:
 - generate still anchors and storyboard/reference panels
 - run Seedance or the selected Imagine.Art video model
 - generate Music Studio audio
+- generate ElevenLabs voiceover only when the treatment requires spoken narration
 - review, download, and inventory outputs
 - export or assemble a finished MP4 ready for review only after local motion export and audio gates pass
 - clean the final workflow and create a shot-source manifest
@@ -94,6 +95,7 @@ Every campaign plan should account for:
 - stillframe or reference-frame plan
 - image-grounded motion plan
 - Music Studio prompt or supplied music notes
+- voiceover decision and ElevenLabs prompt only when spoken narration is required
 - edit structure, typography, captions, CTA, and product closeout
 - QC gates and revision path
 - shot-source manifest for final delivery
@@ -146,6 +148,7 @@ Use these exact labels:
 - `finished`: final MP4 assembled from reviewed Imagine.Art motion or supplied motion, generated or supplied audio, deterministic type/layout where needed, QC notes, and a shot-source manifest
 - `ready for generation`: workflow, prompts, references, and run order are ready, but generation has not run
 - `motion pending`: stills, references, or workflow structure are ready, but required motion is missing or incomplete
+- `audio pending`: reviewed motion may exist, but required music, voiceover, audio download, or audio verification is missing or incomplete
 - `partial/proxy`: deterministic edit or still animatic exists, but required Imagine.Art motion is missing
 - `blocked`: login, UI, model, moderation, generation, export, or source-asset failure prevents completion
 
@@ -195,6 +198,14 @@ Do not use a visual placeholder as music. A campaign is not `finished` until mus
 
 When using Music Studio through a public-page or landing-page handoff, verify the prompt, instrumental/vocal state, duration, genre, mood, and avoid list inside the app before generation. The handoff may append default wording or reset the duration. If Music Studio generates a longer usable track than requested, trim it intentionally in the edit and document the source duration and final trim in QA.
 
+## Voiceover Standard
+
+Do not add spoken narration by default. Most cinematic campaign work should remain music-led unless the brief or treatment needs narration, spoken lines, founder/host copy, demo explanation, accessibility narration, or a spoken CTA.
+
+When voiceover is required, use Imagine.Art's ElevenLabs Text to Speech path rather than local robotic TTS. Build the voiceover with `prompts/voiceover_prompt_builder.md` and `docs/IMAGINEART_ELEVENLABS_VOICEOVER.md`, then generate it through the live Imagine.Art Audio Studio/workflow UI after login and live-control verification. Observed workflow controls on 2026-05-05 were `ElevenLabs TTS`, copied `modelId: 1001`, default voice `Roger`, Stability `0.5`, Similarity Boost `0.75`, Speed `1`, and Timestamps off; verify these in the signed-in UI before spending credits.
+
+The final package must include the downloaded voiceover audio when planned, with `ffprobe` verification, model/voice/stability notes, pronunciation notes, selected take, and timeline placement in QA. If planned voiceover is missing or unusable, do not call the campaign `finished`; use `blocked`, `audio pending`, or `needs revision`.
+
 ## Human Footage Standard
 
 Use human footage only when it adds credibility or authenticity that generated footage should not fake: founder/team talking-head moments, real product walkthroughs, UI actions that must be exact, or scenes where lived credibility matters more than polish.
@@ -218,7 +229,7 @@ Every final campaign must include a shot-source manifest. Each timeline segment 
 - review status
 - notes on deterministic type/layout, if used
 
-Allowed final source types are reviewed Imagine.Art motion, supplied reviewed motion, deterministic type/layout, and generated or supplied audio. Still crops, mood-board panels, brand-board crops, workflow screenshots, prompt cards, and unreviewed motion are proxy sources and require `partial/proxy`.
+Allowed final source types are reviewed Imagine.Art motion, supplied reviewed motion, deterministic type/layout, generated Music Studio audio, generated ElevenLabs voiceover, and supplied audio. Still crops, mood-board panels, brand-board crops, workflow screenshots, prompt cards, and unreviewed motion are proxy sources and require `partial/proxy`.
 
 ## Public Safety
 

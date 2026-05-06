@@ -117,7 +117,7 @@ A finished run should give you five things you can check:
 - A clear campaign direction and shot plan.
 - An Imagine.Art workflow built from your source materials.
 - Generated motion clips, not just still images or a browser preview.
-- A review MP4 with music if music was planned.
+- A review MP4 with music if music was planned, and ElevenLabs voiceover only when spoken narration was actually needed.
 - QC notes, revision notes, and a shot-source manifest showing where each shot came from.
 
 If motion failed, export failed, music is missing, login is blocked, or the result is only a proxy, Codex should say that clearly.
