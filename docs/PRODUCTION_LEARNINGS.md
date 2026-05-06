@@ -17,6 +17,7 @@ This file keeps the short lessons that should influence campaign judgment. The c
 - Music Studio handoffs can append default wording or reset duration. Verify the in-app prompt and trim longer usable tracks intentionally in the edit.
 - HyperFrames nested-video renders may need regular-keyframe re-encodes. If a lint fix breaks nested timing, document the warning and rely on verified playback/export rather than forcing the lint workaround.
 - Live footage needs a written pickup plan with exact lines, framing, lens feel, performance, environment, wardrobe, and overlay/b-roll notes.
+- Do not mix full-graph paste and isolated-stage paste for the same production roles. If a full graph has been pasted, solve selection on those original nodes or block; do not create duplicate lock/source nodes as a workaround. If staged paste is chosen, extend the same workflow later through `externalNodes`.
 
 ## Gates
 

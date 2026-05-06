@@ -16,13 +16,19 @@ If Chrome or the controlled browser asks whether `www.imagine.art` can see text 
 
 If Computer Use/browser automation is available, continue through planning and execution until there is a finished MP4 ready for user review, or until a specific blocker requiring user action stops generation. Supporting markdown files are secondary artifacts, but the director's treatment is a required execution artifact.
 
-A campaign-video request implies permission to spend normal Imagine.Art generation credits for the staged workflow. Do not ask for approval solely because `Run Selected`, still generation, motion generation, or Music Studio will spend credits. Ask only for explicit approval requirements, login, unavailable subscription/credits, abnormal credit estimates, ambiguous selected nodes, rights issues, missing assets, or platform actions that cannot be automated.
+A campaign-video request implies permission to spend normal Imagine.Art generation credits for the staged workflow. Do not ask for approval solely because `Run Selected`, still generation, motion generation, or Music Studio will spend credits. Ask only for explicit approval requirements, login, unavailable subscription/credits, material credit-estimate anomalies, ambiguous selected nodes, rights issues, missing assets, or platform actions that cannot be automated.
+
+A changed model price is not by itself an abnormal credit estimate. If the selected-node count and run count are proven, the quote is for the intended single node or safe batch, and the cost is not material relative to the planned campaign budget, record the new quote in the ledger and continue. Pause only when the quote suggests hidden multi-selection, wrong run count/model, exceeds the documented stage budget materially, would consume an unusually large share of remaining credits, or the user required approval. In that case report `awaiting approval: material credit estimate`, name the node, planned count, quoted credits, expected/baseline credits when known, and the exact approval needed. Use `blocked` only when subscription/credits are unavailable, the platform prevents the run, selection is ambiguous, or another non-approval blocker applies.
 
 When the user supplies, names, or points to a local/downloaded product image, brand kit, logo, style board, or other campaign source asset, treat that as permission to upload/import that asset into Imagine.Art for this workflow. Do not pause to ask whether the asset may be uploaded unless there is a specific rights/likeness concern, the file cannot be accessed, the asset identity is ambiguous, or the user explicitly restricted upload/sharing.
 
 Before touching the Imagine.Art workflow canvas, creating workflow nodes, pasting workflow payloads, or launching generation, complete the creative direction gate in `docs/CREATIVE_DIRECTION_GATE.md` and the director's treatment required by `docs/DIRECTORS_TREATMENT_GATE.md`. The film must be planned first: selected creative spine, rejected premise notes, shot-by-shot timeline, visual job and justification for every shot, directional diversity table, cut points, music hits, transition logic, stillframe anchors, Seedance 2 multi-shot node grouping, QC rejects, and final memory image.
 
 When creating or pasting workflow nodes, use `docs/IMAGINEART_LIVE_MODEL_STRINGS.md` and `docs/PASTE_FIRST_WORKFLOWS.md`. The current live UI is model-ID driven: `ImagineArt 2.0` is `41601`, `GPT Image 2` is `41701`, and `Seedance 2.0` is `21905`. For GPT Image 2, set `resolution: "2K"` and `quality: "high"`.
+
+Keep the Imagine.Art production workflow pristine. Choose either one full-graph paste or staged paste with downstream-only extensions; do not mix those lineages. If lock/source nodes already exist, reuse them and extend through existing live node IDs instead of pasting duplicates. If selection cannot be proven on existing nodes, return `blocked: selection ambiguous` rather than creating duplicate lock/source nodes.
+
+The workflow canvas must be human-readable before generation. After pasting or materially changing nodes, visually inspect the rendered canvas through Computer Use/browser automation, recenter/zoom, and fix spacing, grouping, labels, and crossing-heavy branches until a human can trace source -> lock -> anchor -> board -> motion without guessing. If the live UI cannot be made readable, stop before spend with `blocked: workflow unreadable`.
 
 For all still image generation, apply `docs/CINEMATIC_STILL_PROMPTING_PLAYBOOK.md`: use labeled cinematography blocks for shot, subject, environment, lighting, camera, color grade, composition, and avoid list. This applies across ImagineArt 2.0, GPT Image 2, Nano Banana 2, Nano Banana Pro, storyboard panels, styleframes, anchors, first/last frames, and product/environment plates.
 
@@ -48,12 +54,14 @@ For any user request to create a campaign video, ad, fashion film, commercial, T
 4. Use Computer Use/browser automation to open or operate Imagine.Art.
 5. Create or open the Imagine.Art workflow.
 6. Build the workflow sections and source/input nodes from the treatment.
-7. Generate image-grounded still/reference anchors.
-8. Run Imagine.Art video generation such as Seedance 2 for campaign motion.
-9. Generate Imagine.Art Music Studio audio or use supplied music.
-10. Review/download outputs, verify every planned motion file with `ffprobe`, and create a shot-source manifest.
-11. Export or assemble a finished MP4 ready for review only after motion export, audio, and QC gates pass.
-12. Use HyperFrames, HTML, canvas, or local rendering only after reviewed/generated motion exists, and only for finishing, assembly, timing, captions, typography, effects, and export.
+7. Visually inspect the rendered workflow canvas and make it human-readable before any generation launch.
+8. Generate image-grounded still/reference anchors.
+9. Run Imagine.Art video generation such as Seedance 2 for campaign motion.
+10. Generate Imagine.Art Music Studio audio or use supplied music.
+11. Review/download outputs, verify every planned motion file with `ffprobe`, and create a shot-source manifest.
+12. Delete or move failed, rejected, duplicate, abandoned, and unused nodes out of the live production workflow after documenting them locally.
+13. Export or assemble a finished MP4 ready for review only after motion export, audio, and QC gates pass.
+14. Use HyperFrames, HTML, canvas, or local rendering only after reviewed/generated motion exists, and only for finishing, assembly, timing, captions, typography, effects, and export.
 
 Do not begin by saying you will use a HyperFrames workflow, HyperFrames composition, HTML-based composition, local video composition, canvas animation, slideshow, or motion-graphics piece for the campaign. Those are proxy/finishing paths, not this repo's production default.
 

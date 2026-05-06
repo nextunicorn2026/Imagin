@@ -30,10 +30,27 @@ Then paste once into the focused Imagine.Art workflow canvas and verify the rend
 5. Materialize the spec with `scripts/imagineart_workflow_clipboard.mjs`.
 6. Clear the clipboard, copy the materialized JSON as plain text, and paste once.
 7. Recenter/zoom until the pasted block is readable.
-8. Verify visible sections, node labels, model labels, ratios, and structural wires.
-9. Deselect the pasted block and select only the intended batch before running.
+8. Inspect the rendered canvas like a production board, not a JSON artifact.
+9. Move or rebuild nodes until the graph is readable at ordinary zoom.
+10. Verify visible sections, node labels, model labels, ratios, and structural wires.
+11. Deselect the pasted block and select only the intended batch before running.
 
 Do not hand-create a large campaign workflow node by node when a paste-first graph can be generated locally.
+
+## Pristine Graph Rule
+
+Pick one graph-construction strategy before the first paste, then keep it consistent:
+
+- `single full-graph paste`: paste the whole planned production graph once, generate the original lock nodes in that graph, and keep using those same nodes downstream.
+- `staged paste`: paste only the current stage into a clean workflow, then extend that same workflow later with new nodes that reference the existing live node IDs through `externalNodes`.
+
+Do not paste a full planned graph and then paste a second isolated copy of the same lock, source, anchor, storyboard, motion, music, or export nodes to work around selection ambiguity. That creates duplicate production roles and breaks downstream provenance.
+
+If a full graph has already been pasted and the intended lock/source nodes cannot be isolated for launch, stop with `blocked: selection ambiguous`. Do not create duplicate lock nodes in the same workflow. Recover by deselecting, zooming, moving nodes apart, using copied-selection diagnostics, or asking the user to clean/reopen the workflow. If those do not prove the selected set, block rather than spend credits or duplicate nodes.
+
+If staged paste is chosen, the first paste may contain only required lock/source nodes. Later canonical specs must declare those existing live nodes in `externalNodes` and add only new downstream nodes and edges. The original lock/source nodes remain the continuity authority; they are not re-created.
+
+Before any paste into a non-empty workflow, scan the canvas for existing nodes with the same planned name, logical role, `metadata.identityRole`, `metadata.productionRole`, or product/source role. If a planned node already exists, the new payload must omit it and reuse it through `externalNodes`. If the helper cannot produce a downstream-only payload without duplicating the role, stop with `blocked: workflow merge would duplicate locks`.
 
 ## Human-Readable Layout
 
@@ -49,6 +66,16 @@ Use stage columns:
 
 Use shot rows inside those columns. Leave generous horizontal and vertical gaps. If a pasted block or newly created node lands on top of another node, move it immediately.
 
+The graph must read like a board a human would want to review:
+
+- no overlapping node cards, hidden handles, or stacked text bodies
+- no single tall column of anchors that forces edge tracing through a knot
+- no source or lock node placed so close to a downstream stack that its outgoing wires become a wall
+- no motion node whose inputs arrive from unrelated rows without a visible reason
+- each Seedance block should have a row or lane: locks/sources on the left, the specific anchors/boards in the middle, the motion node on the right
+- high-fanout locks/sources should sit in a dedicated source column with enough vertical clearance for their outgoing wires
+- if a lock feeds many branches, arrange branches by motion block and keep the branch labels visible; do not rely on edge spaghetti to explain the workflow
+
 Use compact numeric spacing in canonical specs:
 
 - stage columns: about `650-800px` apart
@@ -58,6 +85,21 @@ Use compact numeric spacing in canonical specs:
 - move rejects, diagnostics, and unused explorations out of the final production graph
 
 The materializer rejects canonical specs with extreme coordinates, oversized bounding boxes, or connected nodes placed too far apart unless `layoutPolicy.required: false` includes a concrete reason.
+
+It also rejects nodes placed too close together. Passing the materializer is not enough: Imagine.Art node rendering can still create visual clutter because prompt bodies, result panes, and handles expand differently in the live UI.
+
+## Rendered Canvas Review Gate
+
+After every paste or major manual rearrangement, the operator must look at the live canvas before any generation launch:
+
+1. zoom/recenter so the whole production graph or current stage is visible
+2. inspect whether node bodies, names, handles, and stage rows are readable
+3. confirm a human can trace every planned branch from source/lock to anchor/board to motion
+4. identify edge knots, stacked columns, hidden handles, duplicate nodes, and offscreen branches
+5. move nodes, reduce branch count, split into staged downstream payloads, or rebuild the layout until it is readable
+6. document the pass/fail in `qa/run-ledger.md` or campaign QA notes before launching
+
+If the live canvas looks like a bunched stack, a wire wall, or a long scroll-wall, the workflow is not accepted. Do not launch generation. Return `blocked: workflow unreadable` if the UI cannot be rearranged or rebuilt into a readable production board.
 
 ## Seedance Reference Contracts
 
@@ -162,7 +204,7 @@ For recurring human subjects:
 
 Default run budget is one run per node. Multi-run exploration is allowed only for explicitly marked identity-candidate or look-dev nodes with a written `runBudgetReason`. Before any launch, confirm the live UI `Number of runs` is `1` unless the treatment explicitly authorizes a higher number.
 
-`Number of runs: 1` only limits variants per selected node; it does not prevent spending across multiple selected nodes. Node focus is not node selection, and browser refresh/reopen can preserve stale multi-selection. Before any `Run Selected`, prove the selected-node set with at least two signals: visual selected-node outline/count, properties selected-node list, copied workflow JSON `selected: true` flags, or visible credit estimate. The visible credit estimate must match the intended node count. If it is higher than expected, stop immediately and deselect/reselect. Safe batches are allowed only for independent same-stage nodes with a written `batch_id`; default maximums are four still/storyboard nodes or two independent motion nodes. For retries, use `Run Selected` only when exactly one selected node is proven, the prior launch is marked `failed_confirmed`, and Active Runs has no matching job; otherwise create/paste an isolated retry node or return `blocked: selection ambiguous`.
+`Number of runs: 1` only limits variants per selected node; it does not prevent spending across multiple selected nodes. Node focus is not node selection, and browser refresh/reopen can preserve stale multi-selection. Before any `Run Selected`, prove the selected-node set with at least two signals: visual selected-node outline/count, properties selected-node list, copied workflow JSON `selected: true` flags, or visible credit estimate. The visible credit estimate must match the intended node count and run count. If it suggests extra selected nodes or extra runs, stop immediately and deselect/reselect. If only the per-node price changed and the spend is minor within the campaign budget, record the quote and continue. Safe batches are allowed only for independent same-stage nodes with a written `batch_id`; default maximums are four still/storyboard nodes or two independent motion nodes. For retries, use `Run Selected` only when exactly one selected node is proven, the prior launch is marked `failed_confirmed`, and Active Runs has no matching job. Isolated retry nodes are allowed only for a failed node after the original node is documented and removed or archived outside the production graph; they are not allowed as an initial-launch workaround for lock/source nodes. If initial selection is ambiguous, return `blocked: selection ambiguous`.
 
 The helper rejects canonical specs when:
 
@@ -212,9 +254,12 @@ A pasted workflow is not accepted until a human-readable canvas view shows:
 
 - sections are readable
 - planned shot branches are visible before generation
+- node bodies do not overlap, stack, hide handles, or create a single unreadable tower
+- source/lock fanout is arranged into visible lanes instead of a wire wall
 - edges are visible where continuity depends on them
 - each motion node's visible references match its connection map
 - motion nodes are not connected to unreviewed first-pass stills
 - model labels and ratios match the plan
+- no duplicate lock/source nodes exist for the same production role, identity role, product role, node name, or logical source
 
 Clipboard JSON, copied-selection diagnostics, and accessibility trees are secondary. The rendered canvas is the authority.

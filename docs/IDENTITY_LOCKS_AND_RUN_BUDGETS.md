@@ -9,11 +9,13 @@ Do not generate every shot as an independent original still. That creates drift 
 Required sequence:
 
 1. Determine how many recurring identities are needed.
-2. Generate or import one approved lock reference for each identity.
+2. Choose the graph-construction strategy before paste: either paste the full planned graph once and generate the original lock nodes inside it, or use staged paste and start with only the lock/source nodes.
 3. Mark each lock source in the canonical spec with `metadata.identityRole: "identity-lock"`.
 4. Every dependent still uses `GPT Image 2`, connects the lock source to `imageUrl`, names the role with `@Image1`, and follows `docs/CINEMATIC_STILL_PROMPTING_PLAYBOOK.md`.
 5. Every Seedance reference-set node connects the lock source to `referenceUrl` and names the role with `@Image1`.
 6. Environment, garment, product-truth, and director's-notes boards get their own reference roles. Do not ask one image to control everything.
+
+Generate or import exactly one live approved lock reference for each identity role in the production workflow. Do not duplicate a lock node because the original pasted graph is hard to select. If the original lock node cannot be selected with proof, fix selection, move nodes, refresh/reopen, or block. For staged workflows, downstream specs must connect to the existing lock via `externalNodes` instead of re-creating it.
 
 For one recurring model, use this pattern:
 
@@ -81,6 +83,7 @@ Default execution pattern:
 - Then batch-launch dependent production still anchors and director boards where their references are already available.
 - Keep `Number of runs` at `1` per node.
 - Do not interpret the one-run rule as requiring single-node execution.
+- Do not interpret staged lock generation as permission to maintain two copies of the same lock in one workflow.
 
 `Number of runs: 1` means one output per selected node, not one selected node per launch.
 

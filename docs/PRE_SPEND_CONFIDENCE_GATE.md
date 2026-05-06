@@ -2,7 +2,9 @@
 
 Use this before paid still generation and before paid motion generation. It keeps agents from discovering the campaign by spending credits.
 
-This is an internal readiness gate, not a user-approval gate. A campaign-video request implies permission to spend the normal credits required by the staged workflow. Do not stop to ask the user to approve credit spend unless the user explicitly requested that, the visible credit estimate is abnormal or higher than the planned batch, subscription/credits are unavailable, selected nodes are ambiguous, or another blocker in `docs/AUTOMATION_CONTRACT.md` applies.
+This is an internal readiness gate, not a user-approval gate. A campaign-video request implies permission to spend the normal credits required by the staged workflow. Do not stop to ask the user to approve credit spend unless the user explicitly requested that, the visible credit estimate is materially anomalous for the intended launch, subscription/credits are unavailable, selected nodes are ambiguous, or another blocker in `docs/AUTOMATION_CONTRACT.md` applies.
+
+A changed visible credit estimate is not automatically anomalous. If the selected-node count and run count are proven and the cost is minor within the campaign budget, record the new quote and continue. Use `awaiting approval: material credit estimate`, not `blocked`, only when the quote may indicate hidden selection/run-count/model mismatch, materially exceeds the documented stage budget, or would consume an unusually large share of remaining credits. Ask for approval with the node name, intended launch count, quoted credits, and expected/baseline credits. Continue if approved. Use `blocked` only when credits/subscription are unavailable, selection cannot be proven, or the platform prevents generation.
 
 ## Required Scorecard
 

@@ -270,6 +270,8 @@ const DEFAULT_LAYOUT_LIMITS = {
   maxHeight: 9500,
   maxAbsX: 7000,
   maxAbsY: 11000,
+  minNodeCenterXGap: 540,
+  minNodeCenterYGap: 560,
   maxConnectedXDistance: 1300,
   maxConnectedYDistance: 2600,
 };
@@ -1399,6 +1401,21 @@ function validateCanonicalCanvasLayout(source) {
     throw new Error(
       `Canvas layout is too spread out: bounding box is ${width}x${height}, limit is ${limits.maxWidth}x${limits.maxHeight}. Use compact stage columns (about 650-800px apart) and shot rows (about 700-900px apart), or split/restructure the workflow.`
     );
+  }
+
+  for (let leftIndex = 0; leftIndex < nodes.length; leftIndex += 1) {
+    for (let rightIndex = leftIndex + 1; rightIndex < nodes.length; rightIndex += 1) {
+      const leftNode = nodes[leftIndex];
+      const rightNode = nodes[rightIndex];
+      const xGap = Math.abs(leftNode.x - rightNode.x);
+      const yGap = Math.abs(leftNode.y - rightNode.y);
+
+      if (xGap < limits.minNodeCenterXGap && yGap < limits.minNodeCenterYGap) {
+        throw new Error(
+          `Canvas layout places "${leftNode.nodeSpec.name ?? leftNode.logicalId}" and "${rightNode.nodeSpec.name ?? rightNode.logicalId}" too close together (${xGap}px horizontal, ${yGap}px vertical). Leave enough room that a human can read both node bodies and trace their handles; use stage columns and shot rows instead of overlapping or stacked cards.`
+        );
+      }
+    }
   }
 
   const byId = new Map(nodes.map((node) => [node.logicalId, node]));

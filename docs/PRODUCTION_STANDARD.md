@@ -40,7 +40,9 @@ Do not mark a campaign `ready for generation` or `motion pending` until you have
 
 Do not stop at `ready for confirmation` after writing a treatment, prompt pack, or canonical workflow payload. If Imagine.Art access is confirmed, planning is complete, and the user did not explicitly ask to approve canvas changes, the next required step is to open or focus the workflow canvas and execute the workflow.
 
-Do not ask the user to approve normal Imagine.Art credit spend for a campaign-video request. The request implies permission to spend credits within the staged run budget. Ask only for explicit approval requirements, account/subscription/credit blockers, abnormal credit estimates, ambiguous selected nodes, rights issues, missing assets, or platform actions that cannot be automated.
+Do not ask the user to approve normal Imagine.Art credit spend for a campaign-video request. The request implies permission to spend credits within the staged run budget. Ask only for explicit approval requirements, account/subscription/credit blockers, material credit-estimate anomalies, ambiguous selected nodes, rights issues, missing assets, or platform actions that cannot be automated.
+
+Changed model prices are not blockers and are not approval pauses by themselves. If the quote matches the intended node count/run count and the spend is minor within the planned campaign budget, record it and continue. Material credit-estimate anomalies are approval pauses, not blockers, when the user can approve them. Use `awaiting approval: material credit estimate`, then continue if approved. Use `blocked: credits unavailable` only when the account cannot spend or the platform prevents generation.
 
 Do not ask the user to reconfirm upload/import of campaign source assets they supplied, named, attached, or pointed to. A local/downloaded product image, brand kit, logo, style board, source clip, or reference file provided for the campaign is authorized for upload/import into Imagine.Art for that workflow. Stop only when the file is inaccessible, the intended asset is ambiguous, rights/likeness risk is specific, or the user explicitly restricted upload/sharing.
 
@@ -150,6 +152,7 @@ Use these exact labels:
 - `motion pending`: stills, references, or workflow structure are ready, but required motion is missing or incomplete
 - `audio pending`: reviewed motion may exist, but required music, voiceover, audio download, or audio verification is missing or incomplete
 - `partial/proxy`: deterministic edit or still animatic exists, but required Imagine.Art motion is missing
+- `awaiting approval`: execution is paused for user approval, such as a material credit estimate, and can continue if approved
 - `blocked`: login, UI, model, moderation, generation, export, or source-asset failure prevents completion
 
 Never use `finished` for a proxy, slideshow, still pan/zoom edit, unrun workflow, unreviewed generation batch, or prompt pack.

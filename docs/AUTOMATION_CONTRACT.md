@@ -161,7 +161,11 @@ For campaign-video requests, the user's request implies permission to spend the 
 
 Credit safety is operational, not conversational. The agent must prove the selected-node set, check the visible credit estimate against the intended batch, use `Number of runs: 1` unless the treatment explicitly budgets exploration, record the launch in `qa/run-ledger.md`, and click `Run Selected` exactly once.
 
-The user should only be asked for approval when a creative decision materially changes the campaign, rights clearance is unclear, the user explicitly requested approval before canvas changes or before spending credits, the visible credit estimate is abnormal or higher than the planned batch, the account lacks subscription/credits, or the platform requires a human action that cannot be automated.
+The user should only be asked for approval when a creative decision materially changes the campaign, rights clearance is unclear, the user explicitly requested approval before canvas changes or before spending credits, the visible credit estimate is materially anomalous for the intended launch, the account lacks subscription/credits, or the platform requires a human action that cannot be automated.
+
+Credit prices can change. Do not pause just because a current quote is higher than an older observed baseline. If the selected-node set is proven, run count is correct, the model is intended, and the quote is minor within the planned campaign budget, record the quote in `qa/run-ledger.md` and continue.
+
+Pause with `awaiting approval: material credit estimate`, not `blocked`, only when the quote may indicate hidden multi-selection, wrong run count/model, materially exceeds the documented stage budget, would consume an unusually large share of remaining credits, or the user explicitly required approval. The approval request must include the node id/name, selected-node count, run count, quoted credits, expected/baseline credits when known, why it is material, and a clear statement that approval will continue the same launch. Use `blocked: credits unavailable` only when the account lacks subscription/credits or Imagine.Art prevents the spend.
 
 A completed director's treatment, prompt pack, or workflow payload is not a reason to pause for confirmation. If access is available and no blocker exists, continue into the workflow canvas and execute the staged production plan.
 
@@ -174,6 +178,8 @@ Before launching any generation node, verify:
 - the correct workflow is open
 - the canvas state is fresh: if the page has been open through a long run, after any network stall, or whenever a node appears unchanged after a launch, refresh/reopen the workflow before deciding the node is idle, failed, or incomplete
 - source assets are visible on the canvas or imported into the intended node
+- the canvas does not contain duplicate lock/source nodes for the same production role, identity role, product role, node name, or logical source
+- the rendered canvas is human-readable: no bunched node stack, overlapping cards, hidden handles, dense wire wall, or offscreen branch needed to understand the launch
 - selected nodes are only the intended batch
 - each node displays the intended model name in the UI
 - each node uses a validated aspect ratio for that model
@@ -208,6 +214,10 @@ Run stages in this order:
 
 Do not bulk-run stills, storyboard references, and motion together. The taste transfer happens at internal review boundaries: the agent inspects, rejects, selects, and documents outputs unless the user explicitly asked to approve each stage.
 
+The live workflow must remain pristine while work is in progress. Pristine does not mean empty; it means every visible node has a current production purpose. Do not keep duplicate lock/source nodes, workaround payloads, stale experiments, or diagnostic branches in the production workflow. If selection ambiguity blocks a launch, fix selection on the existing nodes or return `blocked: selection ambiguous`; do not paste a duplicate copy of the same nodes into the workflow.
+
+The live workflow must also remain visually usable. Before any launch after paste or substantial rearrangement, inspect the canvas through Computer Use/browser automation. If the graph is bunched, stacked, edge-tangled, or unreadable, repair the layout or stop with `blocked: workflow unreadable`. Do not spend credits from a canvas that a human cannot audit.
+
 ## Node Completion And Duplicate-Run Guard
 
 Imagine.Art workflow canvases can show stale node states. A node that looks unchanged may still be running, queued, or complete but not yet reflected on the canvas. Treat the live canvas as eventually consistent.
@@ -218,17 +228,18 @@ Imagine.Art workflow canvases can show stale node states. A node that looks unch
 
 1. Write a launch record to `qa/run-ledger.md` before clicking: `launch_id`, node ids/names, selected count, model, run count, prompt hash/snippet, timestamp, and status `armed`.
 2. Check Active Runs and the node cards. If any matching node is queued/running/in-progress, do not click.
-3. Verify the selected-node count matches the intended batch. Node focus is not node selection: a clicked node card, focused accessibility element, or expanded properties row does not prove only that node will run. Browser refresh/reopen can preserve stale multi-selection.
-4. Prove the selected node set with at least two signals before launch: visual selected-node outline/count, properties selected-node list, copied workflow JSON `selected: true` flags, or visible credit estimate. The visible credit estimate must match the intended selected-node count. If it is higher than expected, stop immediately and deselect/reselect; do not launch to test.
-5. Remember that `Number of runs: 1` only limits variants per selected node. It does not prevent spending across multiple selected nodes.
-6. Use the smallest safe launch transaction. Lock nodes, product locks, Music Studio, retries, and ambiguous selections are one-node launches. Safe parallel batches are allowed only when every node in the selected set is independent, same-stage, already verified, and documented with a `batch_id`.
-7. If selection cannot be proven, return `blocked: selection ambiguous` instead of spending credits.
-8. Perform exactly one physical click or DOM click on `Run Selected`. Do not double-click, do not press Enter/Space as a fallback, and do not click again because the button still looks enabled.
-9. Immediately mark the ledger status `clicked_once` and stop sending input to the Run button. Move focus/cursor away from the button if using Computer Use. This creates a launch mutex: the selected node set is locked until the job is proven finished, failed, or blocked.
-10. After `clicked_once`, the only allowed actions for that launch are wait, check Active Runs, refresh/reopen, inspect the node card, record status, download/export, or return a blocker. Do not retry the same selected set because the UI did not visibly register the click.
-11. If acknowledgement is delayed, wait through the normal acknowledgement window, then refresh/reopen and inspect Active Runs. Never use a second `Run Selected` click as a status probe.
-12. A relaunch is allowed only after a refreshed UI clearly shows a failed/error state, Active Runs has no matching in-flight job, the ledger records the prior launch as `failed_confirmed`, and the next attempt is an isolated one-node launch with a new `launch_id`.
-13. If Active Runs shows more jobs than the intended selected count, stop launches for the session, mark `duplicate_run_operator_error`, switch the remainder of the workflow to one-node isolated launches only, and continue only after selecting one approved output per role.
+3. Scan the visible workflow for duplicate production locks/sources. If duplicate lock/source roles are present, stop launches until the duplicate is deleted, moved to a diagnostic workflow, or documented as the single rejected original for a failed retry.
+4. Verify the selected-node count matches the intended batch. Node focus is not node selection: a clicked node card, focused accessibility element, or expanded properties row does not prove only that node will run. Browser refresh/reopen can preserve stale multi-selection.
+5. Prove the selected node set with at least two signals before launch: visual selected-node outline/count, properties selected-node list, copied workflow JSON `selected: true` flags, or visible credit estimate. The visible credit estimate must match the intended selected-node count and run count. If it suggests extra selected nodes or extra runs, stop immediately and deselect/reselect; do not launch to test. If the count is correct but the per-node price changed, record the new quote and continue unless it is material under the credit-estimate policy.
+6. Remember that `Number of runs: 1` only limits variants per selected node. It does not prevent spending across multiple selected nodes.
+7. Use the smallest safe launch transaction. Lock nodes, product locks, Music Studio, retries, and ambiguous selections are one-node launches. Safe parallel batches are allowed only when every node in the selected set is independent, same-stage, already verified, and documented with a `batch_id`.
+8. If selection cannot be proven, return `blocked: selection ambiguous` instead of spending credits.
+9. Perform exactly one physical click or DOM click on `Run Selected`. Do not double-click, do not press Enter/Space as a fallback, and do not click again because the button still looks enabled.
+10. Immediately mark the ledger status `clicked_once` and stop sending input to the Run button. Move focus/cursor away from the button if using Computer Use. This creates a launch mutex: the selected node set is locked until the job is proven finished, failed, or blocked.
+11. After `clicked_once`, the only allowed actions for that launch are wait, check Active Runs, refresh/reopen, inspect the node card, record status, download/export, or return a blocker. Do not retry the same selected set because the UI did not visibly register the click.
+12. If acknowledgement is delayed, wait through the normal acknowledgement window, then refresh/reopen and inspect Active Runs. Never use a second `Run Selected` click as a status probe.
+13. A relaunch is allowed only after a refreshed UI clearly shows a failed/error state, Active Runs has no matching in-flight job, the ledger records the prior launch as `failed_confirmed`, and the next attempt is an isolated one-node launch with a new `launch_id`. The isolated retry must not leave two active production nodes for the same role; remove or archive the failed original after documenting it.
+14. If Active Runs shows more jobs than the intended selected count, stop launches for the session, mark `duplicate_run_operator_error`, switch the remainder of the workflow to one-node isolated launches only, and continue only after selecting one approved output per role.
 
 When Computer Use is the control path, use a single explicit click action over repeated key presses or repeated "press Run Selected" attempts. If the tool accidentally sends multiple clicks/presses, stop using that interaction pattern for launches and switch to single-node launches with the launch mutex. Mark the workflow blocked if the UI cannot be operated without duplicate spending.
 
@@ -371,6 +382,8 @@ Delete failed, rejected, abandoned, experimental, duplicate, and unused nodes fr
 
 If a run changes direction, old nodes must be removed from the live final workflow, not merely ignored. Keep the forensic record in local QA, not as clutter in the production graph.
 
+If a duplicate node was created as an operator workaround, treat it as workflow contamination. Stop, document the cause in QA, delete the unused duplicate, and continue only from the single node/output chosen for that production role.
+
 ## Completion Language
 
 Use precise status labels:
@@ -379,6 +392,7 @@ Use precise status labels:
 - `ready for generation`: workflow and prompts are ready, but generation has not run
 - `motion pending`: stills/references are ready, motion has not completed
 - `partial/proxy`: deterministic edit or still animatic exists, but required Imagine.Art motion is missing
+- `awaiting approval`: execution is paused for user approval, such as a material credit estimate, but can continue if approved
 - `blocked`: login, UI, model, moderation, generation, or export failure prevents completion
 
 Never use `finished` for a proxy, slideshow, or still pan/zoom edit.

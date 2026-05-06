@@ -16,11 +16,17 @@ Before still generation, apply `docs/DIRECTIONAL_DIVERSITY_GATE.md`, `docs/PRE_S
 
 After the director's treatment is complete, continue into the canvas. Do not ask for confirmation just because the treatment or workflow payload is ready; ask only when the user requested approval before canvas changes or a specific blocker requires human action.
 
-Do not ask for approval solely because `Run Selected` will spend normal Imagine.Art credits. The campaign request implies permission to run the staged workflow. Stop only for explicit approval requirements, login, unavailable subscription/credits, abnormal credit estimates, ambiguous selected nodes, missing required source assets, UI/model failures, moderation, generation failure, or export failure.
+Do not ask for approval solely because `Run Selected` will spend normal Imagine.Art credits. The campaign request implies permission to run the staged workflow. Pause only for explicit approval requirements, material credit-estimate anomalies, login, unavailable subscription/credits, ambiguous selected nodes, missing required source assets, UI/model failures, moderation, generation failure, or export failure.
+
+For credit estimates, distinguish price changes from anomalies. If the quote is for the intended node count/run count and is minor in the campaign budget, record it and continue. Use `awaiting approval: material credit estimate`, not `blocked`, only when the quote suggests hidden selection/run-count/model mismatch, materially exceeds the stage budget, would consume an unusually large share of remaining credits, or the user required approval. Include the node name, intended selected count, quoted credits, expected/baseline credits, why it is material, and the exact approval needed. If the user approves, continue execution from the same launch plan.
 
 For multi-node campaign workflows, use the paste-first construction path in `docs/PASTE_FIRST_WORKFLOWS.md` by default. Generate a canonical workflow spec locally, materialize it with `scripts/imagineart_workflow_clipboard.mjs`, copy it through the text-only clipboard path, paste once, and verify the rendered canvas. Manual node creation is fallback when the node schema is unknown or paste validation fails.
 
 Avoid the paste-first trap: a large pasted graph can look complete while being unusable. A production workflow is only valid when the source assets are present, the run order is staged, and the outputs that feed motion have been selected intentionally.
+
+Before the first paste, choose either a single full-graph paste or a staged paste. In a single full-graph paste, every planned production node is pasted once and the original lock/source nodes are the only nodes used for that role. In a staged paste, the first paste may contain only the current lock/source stage, and later payloads must extend the same workflow by referencing those existing live node IDs through `externalNodes`. Do not paste a full graph and then paste an isolated duplicate of the same lock/source nodes because selection is difficult.
+
+Workflow cleanliness is live-state cleanliness, not just final export cleanup. At every stage, the canvas should contain only nodes that are planned for the current production path or already used by it. Rejected, diagnostic, abandoned, duplicate, and workaround nodes belong in local QA notes or a separate archive workflow, not beside the production graph.
 
 For commercials, social campaigns, TikTok/Reels ads, 30s spots, and professionally shot/produced videos, the default path is image-first, Seedance-led video production unless the selected premise is explicitly sound-first:
 
@@ -79,6 +85,10 @@ Within each stage column, each planned shot gets its own row or clearly separate
 
 Do not spread nodes across several screen-widths or a huge vertical scroll. Use compact production spacing: roughly `650-800px` between stage columns and `700-900px` between shot rows. Keep connected nodes close enough that a human can trace each edge at ordinary zoom. If the graph starts exceeding a readable stage grid, reduce the number of visible one-off nodes, group shots into stronger motion blocks, and move rejects/diagnostics into a separate archive workflow instead of pushing them far away.
 
+Do not accept a graph that is technically connected but visually hostile. The operator must look at the rendered canvas after paste. If nodes are bunched, bodies overlap, handles are hidden, source wires form a dense wall, or motion inputs cross unrelated shot rows, rearrange the graph before launching. The workflow should read as production intent: one lane per motion block, locks/sources left, anchors/boards centered, motion right, audio/edit/QC after motion.
+
+For high-fanout locks and product sources, keep the source column clear and align downstream branches by the motion block that will consume them. If too many wires cross, split the build into staged downstream payloads that reuse existing locks through `externalNodes`, or reduce one-off anchors by grouping the film into fewer Seedance blocks. A screenshot like a long vertical stack of cards with edge knots is a failed workflow gate, even if every JSON edge exists.
+
 For a 10-second campaign, plan enough shot branches to express the selected edit form before generating; a single-take campaign may use one branch when the treatment justifies it. For 15-30 second campaigns, plan the full shot ladder first, with 8-12 shots only when the selected form needs conventional coverage. Do not generate one still, create one video node, and repeat without the full shot map visible on the canvas.
 
 ## Node Naming
@@ -103,6 +113,7 @@ Before launch:
 - verify each motion node has a reference connection map and the visible canvas matches it
 - verify campaign motion nodes visibly use Seedance 2 / Seedance 2.0 unless the user explicitly requested another motion model
 - verify the rendered canvas shows the connection
+- verify the rendered canvas is readable enough for a human to trace without opening every node
 - verify downstream motion is connected to an approved/selected still, not a first-pass unreviewed branch
 - verify every final motion node has a visible image/start-frame/end-frame/reference input; do not launch final campaign motion from prompt text alone
 - verify pasted/imported nodes did not silently resolve to the wrong model
@@ -137,12 +148,12 @@ Plan the full shot system before generation. The operator should create the shot
 - Check Active Runs before launch and after launch.
 - Node focus is not node selection. A clicked card, focused accessibility element, or open properties row does not prove only that node will run, and browser refresh/reopen can preserve stale multi-selection.
 - Before any `Run Selected`, prove the selected-node set with at least two signals: visual selected-node outline/count, properties selected-node list, copied workflow JSON `selected: true` flags, or visible credit estimate.
-- The visible credit estimate must match the intended selected-node count. If it is higher than expected, stop immediately, deselect/reselect, and do not launch to test.
+- The visible credit estimate must match the intended selected-node count and run count. If it suggests extra selected nodes or extra runs, stop immediately, deselect/reselect, and do not launch to test. If only the per-node price changed and the spend is minor, record it and continue.
 - `Number of runs: 1` only limits variants per selected node; it does not protect against multiple selected nodes spending credits.
 - Use the single-click launch protocol from `docs/AUTOMATION_CONTRACT.md`: one physical click or DOM click on `Run Selected`, then mark the ledger `clicked_once` and stop sending input to the run button. After `clicked_once`, the same selected set must not be launched again unless a refreshed UI proves a failed/error state, Active Runs has no matching job, and the ledger marks the prior launch `failed_confirmed`.
 - Do not double-click, press Enter/Space as a fallback, or click again because the UI is slow or because the canvas has not updated.
 - For lock nodes, product locks, final hero stills, retries, ambiguous selections, and post-duplicate sessions, launch one node at a time. Independent campaign motion clips may batch up to two nodes only when the safe batch rules in `docs/AUTOMATION_CONTRACT.md` pass.
-- For single-node retries, do not use `Run Selected` unless exactly one selected node is proven. If stale canvas selection cannot be cleared, create/paste an isolated retry node.
+- For single-node retries, do not use `Run Selected` unless exactly one selected node is proven. If stale canvas selection cannot be cleared, create/paste an isolated retry node only after the original node is a documented failed retry candidate and the duplicate will not coexist in the production graph. Do not create an isolated duplicate for an initial lock/source launch; return `blocked: selection ambiguous`.
 - If selection cannot be proven, return `blocked: selection ambiguous` instead of spending credits.
 - If a launched node looks idle, unchanged, or empty, refresh/reopen the workflow before deciding it failed or needs another run.
 - A node is complete only after a refreshed canvas shows a finished result and Active Runs has no matching queued/running/in-progress job.
@@ -178,11 +189,16 @@ Do not keep rejected generations on the final canvas. Save failure notes, screen
 
 This cleanup is not optional. A final workflow with stale experiments is misleading because future agents will treat visible nodes as production material.
 
+For staged work in progress, apply the same invariant to the active stage: there should be no duplicate live node for the same production role. If a duplicate was created by mistake, stop generation, document the incident, keep at most one approved output for the role, and delete the unused duplicate nodes before continuing.
+
 ## Completion Standard
 
 Do not report a workflow as ready until:
 
 - sections are readable
+- a rendered-canvas review has passed after paste or manual rearrangement
+- node bodies, handles, and branch lanes are readable at ordinary zoom
+- high-fanout lock/source wires are arranged into traceable lanes rather than a dense knot
 - source assets are imported/uploaded
 - clarification questions are answered or assumptions are documented
 - a shot list exists with continuity rules, Seedance prompts, aesthetic refusals, artifact avoids, music direction, and final edit plan
