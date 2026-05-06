@@ -176,6 +176,7 @@ Before launching any generation node, verify:
 - the browser controlled by Computer Use/browser automation is already logged in to Imagine.Art; if it is not, return `blocked: Imagine.Art login required`, instruct the user to log in in that same browser/session, and stop before canvas work or generation
 - if Chrome asks whether `www.imagine.art` can see text and images copied to the clipboard, tell the user this is expected and needed for pasting structured workflow data into Imagine.Art, then ask them to click Allow
 - the correct workflow is open
+- the active browser tab is the intended Imagine.Art workflow tab, not another Chrome tab opened or focused by the user
 - the canvas state is fresh: if the page has been open through a long run, after any network stall, or whenever a node appears unchanged after a launch, refresh/reopen the workflow before deciding the node is idle, failed, or incomplete
 - source assets are visible on the canvas or imported into the intended node
 - the canvas does not contain duplicate lock/source nodes for the same production role, identity role, product role, node name, or logical source
@@ -217,6 +218,39 @@ Do not bulk-run stills, storyboard references, and motion together. The taste tr
 The live workflow must remain pristine while work is in progress. Pristine does not mean empty; it means every visible node has a current production purpose. Do not keep duplicate lock/source nodes, workaround payloads, stale experiments, or diagnostic branches in the production workflow. If selection ambiguity blocks a launch, fix selection on the existing nodes or return `blocked: selection ambiguous`; do not paste a duplicate copy of the same nodes into the workflow.
 
 The live workflow must also remain visually usable. Before any launch after paste or substantial rearrangement, inspect the canvas through Computer Use/browser automation. If the graph is bunched, stacked, edge-tangled, or unreadable, repair the layout or stop with `blocked: workflow unreadable`. Do not spend credits from a canvas that a human cannot audit.
+
+## Browser Focus And Tab Recovery
+
+Computer Use needs effective exclusive control of the browser while it is building and launching an Imagine.Art workflow. Users or testers may still switch tabs during long planning, paste, layout, generation, or download waits. Treat unexpected tab changes as a recoverable focus-loss event, not as permission to continue operating the visible page.
+
+Keep these values in the run notes or ledger once known:
+
+- `workflow_url`: the exact `https://www.imagine.art/flow/...` URL
+- `workflow_title`: visible page title or workflow name when available
+- `last_verified_browser_state`: timestamp and short description of the visible workflow canvas
+
+Before any high-risk browser action, verify the active tab:
+
+- pasting workflow JSON or copied nodes
+- uploading/importing files
+- selecting nodes
+- clicking `Run Selected`
+- changing model, ratio, duration, or run count
+- downloading/exporting generated media
+- deleting or moving workflow nodes
+
+Active-tab verification can use the visible address bar, page title, URL copied from the address bar, browser automation page URL, or unmistakable visible canvas evidence. If the active page is not the intended workflow, do not paste, click, type, upload, delete, or launch.
+
+Recovery routine:
+
+1. Stop input immediately and record `browser_focus_lost` in `qa/run-ledger.md` or the active failure notes.
+2. Find the existing workflow tab by tab title, visible URL, browser automation page list, or Chrome tab search. Prefer returning to the existing tab over opening a duplicate.
+3. If the workflow tab cannot be found, navigate directly to the saved `workflow_url`.
+4. After returning, refresh or reopen the workflow, then verify the canvas state, workflow name/URL, selected-node set, and Active Runs before resuming.
+5. If focus was lost after a launch was armed or clicked, follow the launch mutex: inspect Active Runs and node state before any further Run action.
+6. If the correct workflow cannot be proven, return `blocked: workflow tab lost` with the last known workflow URL and the last safe action.
+
+Never use a different active tab as a scratch surface for workflow paste data. If a user/tester needs the browser, pause at a safe point; after they are done, rerun active-tab verification before touching Imagine.Art.
 
 ## Node Completion And Duplicate-Run Guard
 

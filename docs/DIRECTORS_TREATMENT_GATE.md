@@ -73,6 +73,9 @@ Before generation, define the edit enough that the final assembly is mostly mech
 - transition logic
 - crop and framing rules
 - caption/type policy, including `no text` when requested
+- explicit ending type: `story-memory hold`, `deterministic end-card`, or `hybrid product closeout`
+- final 8-second payoff plan with a sequence of beats, not only a final-frame description
+- final 3-second hold/action plan, including what changes immediately before the last frame
 - b-roll/detail insert locations
 - final hold duration
 - minimum motion coverage, local export verification, and audio completion requirements from `docs/MOTION_COVERAGE_AND_EXPORT_GATE.md`
@@ -80,6 +83,20 @@ Before generation, define the edit enough that the final assembly is mostly mech
 If the user did not specify duration, set the target duration to `30s` and choose the shot count from the selected edit form. Use 8-12 shots when the treatment needs a conventional cutdown; use fewer shots when the selected form is single-take, deadpan tableau, sound-led, or procedural proof and the choice is justified.
 
 Generation can change selects, but it should not change the whole edit shape unless QC proves the treatment failed.
+
+## Ending Payoff Plan
+
+The final memory image must be earned by the preceding motion. A treatment cannot rely on a vague exit, walkaway, door open, or beauty hold to carry the ending unless the product/category outcome and status shift are visible in the frame.
+
+Before generation, document:
+
+- the last new visual event before the hold
+- the product's exact final job
+- which treatment elements must be visible in the last frame
+- what the viewer should remember in one sentence
+- what would make the ending `needs revision`
+
+Reject or revise the treatment when the last 8 seconds only restate earlier shots, when the status shift is only a new location, or when the final memory image requires production notes to understand. If the final image depends on visible evidence, such as lint, clean fabric, residue, reset, or result proof, that evidence must be planned at thumbnail size and full-resolution review.
 
 ## Seedance Planning
 

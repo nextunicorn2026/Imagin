@@ -53,3 +53,16 @@ No two adjacent rows may be identical across more than three columns. If they ar
 ## Contact Sheet Review
 
 Before motion launch, make or inspect a contact sheet of approved anchors. Status must be `needs revision` if the anchors do not show meaningful variation in scale, angle, environment, action, and editorial purpose. Then run the director's-eye contact sheet review in `docs/DIRECTORS_EYE_GATE.md`.
+
+## Rendered Motion Repetition Check
+
+Run the same diversity logic after motion generation, because Seedance can collapse varied plans into repeated coverage.
+
+During final render review, status must be `needs revision` when:
+
+- more than two adjacent review frames have the same location, pose/object position, camera distance, and visual job
+- the final 5 seconds repeat the same exit, walkaway, product-dangle, packshot, or mirror pose without a new action
+- the manifest assigns multiple narrative beats to one clip segment, but the contact sheet shows no visible difference between those beats
+- the final act has no distinct event after the last product-use proof
+
+A generated clip can be exported, technically clean, and still fail directional diversity.

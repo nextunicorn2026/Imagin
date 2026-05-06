@@ -76,3 +76,16 @@ Block motion launch when:
 - the model/product has no performance or reveal progression
 - motion prompts ask Seedance to invent the directing missing from the stills
 
+## Final-Act Anchor Standard
+
+The final memory image and its preceding anchor must be judged as a pair. Do not approve a final hold that is merely a nice frame after a weak exit.
+
+Reject final-act anchors when:
+
+- the product is below waist level, blurred, sideways, cropped, or secondary to the body
+- the planned evidence/result is not visible at thumbnail size
+- the status shift is an empty doorway, hallway, room, or exterior with no social consequence
+- the last two planned frames differ only by crop or body drift
+- the final frame would need a caption or manifest note to explain why it matters
+
+Approve only when the final action and last frame together create a product-memory image a viewer could describe from memory.

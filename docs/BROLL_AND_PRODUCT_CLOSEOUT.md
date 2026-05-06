@@ -24,9 +24,13 @@ Good b-roll jobs:
 
 ## Product Closeout
 
-If the campaign is an ad, the final card must make that unmistakable.
+If the campaign is an ad, choose the ending type before generation:
 
-Rules:
+- `story-memory hold`: no deterministic type; the final image itself must carry product/category purpose and the story payoff
+- `deterministic end-card`: clean product plate plus deterministic typography
+- `hybrid product closeout`: story-world product frame with deterministic type added in finishing
+
+Rules for deterministic end-cards and hybrid closeouts:
 
 - Generate a clean product frame without baked-in text.
 - Make the product the hero, not incidental styling.
@@ -34,6 +38,14 @@ Rules:
 - Add brand/product/tagline/CTA typography deterministically.
 - Keep enough negative space for type.
 - Avoid generated fake labels, logos, or watermarks.
+
+Rules for story-memory holds:
+
+- The product must be sharp, hero-readable, and large enough to identify.
+- The use outcome must be visible without text.
+- Any promised evidence, residue, clean/dirty contrast, or reset proof must be visible.
+- The final frame must look intentional, not like a random paused frame from a moving clip.
+- If the frame cannot carry product/category/CTA purpose alone, switch to a deterministic end-card or hybrid closeout.
 
 ## Closeout Prompt Pattern
 

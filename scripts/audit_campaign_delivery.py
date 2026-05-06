@@ -32,6 +32,13 @@ REQUIRED_CRITIC_ARTIFACTS = (
     "delivery-critic.md",
 )
 
+REQUIRED_DELIVERY_VERDICTS = (
+    "final_frame_verdict",
+    "ending_coherence_verdict",
+    "repetition_verdict",
+    "professional_polish_verdict",
+)
+
 SUBAGENT_ID_PATTERN = re.compile(
     r"^019[0-9a-f]{5,}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
     re.IGNORECASE,
@@ -182,6 +189,43 @@ def validate_critic_artifacts(campaign_dir: Path) -> list[str]:
     return failures
 
 
+def validate_delivery_editorial_gate(campaign_dir: Path) -> list[str]:
+    failures: list[str] = []
+    path = campaign_dir / "qa" / "critics" / "delivery-critic.md"
+    text = read_text(path)
+    if not text:
+        return ["Missing delivery critic editorial gate: qa/critics/delivery-critic.md."]
+
+    for field in REQUIRED_DELIVERY_VERDICTS:
+        match = re.search(
+            rf"^\s*{re.escape(field)}:\s*(pass|revise|block)\s*$",
+            text,
+            re.IGNORECASE | re.MULTILINE,
+        )
+        if not match:
+            failures.append(f"Delivery critic must include {field}: pass|revise|block.")
+        elif match.group(1).lower() != "pass":
+            failures.append(f"Delivery critic has {field}: {match.group(1).lower()}; delivery requires pass.")
+
+    table_required_terms = ("treatment promise", "actual final", "evidence path", "pass/revise")
+    lower = text.lower()
+    if not all(term in lower for term in table_required_terms):
+        failures.append(
+            "Delivery critic must include an evidence table comparing treatment promise, actual final 3 seconds/last frame, evidence path, and pass/revise."
+        )
+
+    review_dir = campaign_dir / "qa" / "review-frames"
+    contact_dir = campaign_dir / "qa" / "contact-sheets"
+    if not review_dir.exists() or not any(review_dir.glob("*")):
+        failures.append("Missing extracted review frames under qa/review-frames/.")
+    if not any(review_dir.glob("*last*")) and not any(review_dir.glob("*final*")):
+        failures.append("Missing final/last-frame review image under qa/review-frames/.")
+    if not contact_dir.exists() or not any(contact_dir.glob("*")):
+        failures.append("Missing contact sheet evidence under qa/contact-sheets/.")
+
+    return failures
+
+
 def validate_clip_critic_artifacts(campaign_dir: Path, manifest_text: str) -> list[str]:
     failures: list[str] = []
     expected_clip_critics = count_generated_video_sources(manifest_text)
@@ -222,6 +266,7 @@ def main() -> int:
     warnings: list[str] = []
 
     failures.extend(validate_critic_artifacts(campaign_dir))
+    failures.extend(validate_delivery_editorial_gate(campaign_dir))
 
     export_path = find_export(campaign_dir, args.export)
     export_duration = 0.0

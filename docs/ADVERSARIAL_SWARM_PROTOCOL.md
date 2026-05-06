@@ -115,7 +115,9 @@ Runs before final handoff.
 
 Checks `scripts/audit_campaign_delivery.py`, planned audio, motion coverage, shot-source manifest, reference parity, and final status language.
 
-Blocks silent output when music was planned, hidden still/proxy coverage, missing generated clips, and reference-parity failure.
+Also checks the final 8 seconds as a directed sequence, the final 3 seconds as an intentional hold/action, the last frame at full resolution, repetition in the rendered edit, and whether the final status shift or product memory actually satisfies the treatment.
+
+Blocks silent output when music was planned, hidden still/proxy coverage, missing generated clips, reference-parity failure, repeated final-act coverage, blurred or product-secondary final frames, generic walkaway endings, and final memories that only work because the manifest explains them.
 
 ## Report Format
 
@@ -132,9 +134,22 @@ blocking_items:
 required_operator_actions:
 shot_or_node_notes:
 status_label_allowed:
+final_frame_verdict: pass | revise | block
+ending_coherence_verdict: pass | revise | block
+repetition_verdict: pass | revise | block
+professional_polish_verdict: pass | revise | block
 ```
 
 Reports should be short, concrete, and actionable. A critic that writes only taste prose has failed its job.
+
+For delivery reports, include this evidence table before allowing `status: pass`:
+
+```md
+| Treatment promise | Actual final 3 seconds / last frame | Evidence path | Pass/Revise |
+| --- | --- | --- | --- |
+```
+
+`blocking_items: none` is invalid for delivery unless every verdict field is `pass` and the table cites extracted frames or contact sheets. File specs, ffprobe output, and manifest coverage are necessary but not sufficient.
 
 `single-agent fallback` is not valid for campaign materialization or delivery. It may only be used in non-campaign planning notes where no workflow will be pasted, no paid generation will be launched, and no deliverable will be marked ready.
 

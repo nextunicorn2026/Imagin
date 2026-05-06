@@ -19,6 +19,8 @@ Include:
 - caption notes
 - QC report
 - adversarial critic report summary from `qa/critics/`
+- delivery critic evidence table covering treatment promise vs actual final 3 seconds and last frame
+- editorial verdict fields: `final_frame_verdict`, `ending_coherence_verdict`, `repetition_verdict`, `professional_polish_verdict`
 - reference-parity table
 - export specs
 - revision history
@@ -52,3 +54,5 @@ python3 scripts/audit_campaign_delivery.py path/to/campaign
 ```
 
 If the audit fails, lead the handoff with the blocker. Do not bury notes like `silent`, `still anchors`, `non-exportable clips`, or `proxy` underneath a ready/finished claim.
+
+Do not package a campaign as final if the delivery critic only proves file validity, motion coverage, and audio. The final handoff must also prove that the ending works: final 8 seconds are coherent, final 3 seconds are intentional, last frame matches the treatment, repeated coverage is not carrying the closeout, and the result feels professionally finished.

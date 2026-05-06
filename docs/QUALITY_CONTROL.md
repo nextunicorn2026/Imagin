@@ -78,6 +78,11 @@ If the best honest comparison is "this is a product loop, but the references are
 - product shape, color, label, or material drift
 - broken reflections or impossible physical contact
 - final frame does not communicate product, brand, or CTA purpose
+- final frame is motion-blurred, product-secondary, cropped through the hero object, or missing any promised treatment element needed for the memory image
+- final frame depends on evidence, proof, cleanliness, transformation, or social consequence that is not visible without reading production notes
+- final 5-8 seconds repeat the same location, pose, product position, camera distance, and visual job instead of resolving the campaign
+- final status shift is only a location change, hallway exit, or generic walkaway with no visible consequence, audience, threshold, proof, or product-led change
+- local freeze, still hold, or edit patch is used to compensate for a weak generated ending instead of holding an already-earned final composition
 - final edit built from unreviewed motion outputs
 - claiming a pasted node graph is a finished workflow
 - final or review-ready campaign export is silent when a music plan exists
@@ -108,8 +113,38 @@ The agent must review the contact sheet and at least these moments:
 - first product reveal
 - any hand/face/product contact frame
 - final hero frame
+- final 8 seconds as a sequence, not just as stills
+- final 3 seconds at full resolution
+- last frame at full resolution
 
 If any frame shows source-board residue, palette strips, UI, reference text, duplicated product typography, broken hands/faces, product drift, or repeated packshots with no campaign progression, the status is `needs revision` or `reject`. Technical render success is not QC pass.
+
+### Ending Coherence Gate
+
+Do not pass a campaign by checking only that the final frame exists. The ending must work as a mini-sequence.
+
+Before delivery, create or cite review evidence for:
+
+| Check | Pass Requirement | Fail Signal |
+| --- | --- | --- |
+| final 8 seconds | escalation, transformation, pressure release, proof, or product-led status shift | repeated exit/pose/product-dangle coverage |
+| final 3 seconds | stable intentional hold, end-card, or resolved action timed to the edit/music | accidental moving frame, drift, blur, or leftover clip tail |
+| final frame | product is sharp and identifiable; promised treatment nouns/verbs are visible | product blurred, cropped, secondary, or contradicted by the treatment |
+| evidence | any claimed lint, clean stripe, reset, result, or category proof is visible without notes | proof is implied by manifest copy only |
+| social consequence | the payoff resolves the campaign's stakes, not just the location | empty hallway, generic walkaway, or no visible audience/threshold |
+
+Required delivery critic fields:
+
+```md
+final_frame_verdict: pass | revise | block
+ending_coherence_verdict: pass | revise | block
+repetition_verdict: pass | revise | block
+professional_polish_verdict: pass | revise | block
+```
+
+Each `pass` must be supported by a short evidence table comparing the treatment promise against the actual final 3 seconds and last frame. If any field is `revise` or `block`, the final status cannot be `pass`.
+
+If the final shot is a story-memory hold rather than a deterministic end-card, the burden is higher: the product must be hero-readable, the use outcome must be visible, and the frame must feel deliberately composed enough that a viewer could describe it from memory.
 
 Also run the delivery audit when packaging a local campaign folder:
 
@@ -144,6 +179,8 @@ Before export, confirm the edit has:
 - a real reveal order instead of product shown fully at second zero
 - a final product memory image that feels earned
 - no redundant title overlays repeating readable product-label text
+
+For the final act, reject "coverage order" edits that merely place generated clips in logical sequence. A professional ad ending needs a button: a visible reversal, final action, product proof, status consequence, intentional end-card, or memorable story image timed to the music/edit.
 
 ## Workflow Completeness Check
 

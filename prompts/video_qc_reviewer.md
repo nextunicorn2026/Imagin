@@ -38,6 +38,10 @@ Then explicitly answer:
 - Is the product withheld, revealed, and then held with purpose?
 - Does any deterministic overlay duplicate readable generated label text?
 - Does the final memory image feel earned?
+- Do the final 8 seconds escalate, resolve pressure, prove the product, or show a status shift instead of repeating coverage?
+- Do the final 3 seconds contain an intentional hold/action timed to the edit or music?
+- Is the last frame sharp enough to identify the product and any promised evidence without notes?
+- Does the ending look like a professional ad button rather than a generated clip tail?
 
 ## Required Reference-Parity Review
 
@@ -72,3 +76,23 @@ Also check:
 - no still-only proxy is being treated as final motion
 - no missing/non-exportable planned motion is hidden by still filler
 - music exists in the export when the treatment includes music direction
+
+## Required Delivery Verdict Fields
+
+When reviewing a final export, include:
+
+```md
+final_frame_verdict: pass | revise | block
+ending_coherence_verdict: pass | revise | block
+repetition_verdict: pass | revise | block
+professional_polish_verdict: pass | revise | block
+```
+
+Then include:
+
+```md
+| Treatment promise | Actual final 3 seconds / last frame | Evidence path | Pass/Revise |
+| --- | --- | --- | --- |
+```
+
+Do not return `pass` if the final-act verdict is only technically valid. A product visible in a generic exit frame is not automatically a product memory.
