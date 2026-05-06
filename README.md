@@ -6,6 +6,9 @@ Use it when you want a real Imagine.Art campaign workflow and review video, not 
 
 Codex is the AI coding agent that reads this repo and runs the job. Computer Use is the tool that lets Codex click, type, paste, and download inside Google Chrome. We recommend Codex because Imagine.Art workflow canvases need reliable browser, canvas, clipboard, download, and file-verification control; Claude and other agents' computer-use tools can struggle with those workflow interactions.
 
+> **Chrome access notice**
+>
+> While Codex is building or running an Imagine.Art workflow, it needs effective exclusive access to the Chrome window it controls. Avoid switching tabs, typing in the address bar, closing the workflow tab, or using that Chrome window until Codex says it is paused or finished. If you need to use Chrome during a run, tell Codex first so it can stop at a safe point.
 
 ![How imagine-campaign-director works](docs/community-how-to/assets/01-simple-flow.png)
 
